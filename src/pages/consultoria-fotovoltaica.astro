@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTA from '../components/CTA.astro';
+import FAQ from '../components/FAQ.astro';
+import Arrow from '../components/Arrow.astro';
+import { offers, phases } from '../lib/data';
+const offer = offers.consulting;
+---
+
+<Layout title="Consultoría y dimensionamiento fotovoltaico" description={offer.description}>
+  <section class="page-head">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Inicio</a><span>/ Consultoría fotovoltaica</span></div><h1
+      >
+        {offer.title}
+      </h1><p>{offer.description}</p><a class="button" href="/contacto/?interes=consultoria"
+        >Solicitar consultoría <Arrow /></a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Una base técnica<br /><em>para tu inversión.</em></h2><p>
+          Revisamos y elaboramos propuestas fotovoltaicas BIPV y BAPV, coordinando la integración
+          con el equipo de tu proyecto.
+        </p>
+      </div><div class="rule-list" style="margin-top:0">
+        <p>Estimar la generación según la irradiación y las condiciones del sitio.</p><p>
+          Evaluar superficies, módulos e integración en fachadas y cubiertas.
+        </p><p>Comprender equipos, materiales y costos asociados a la ejecución.</p><p>
+          Definir los siguientes pasos de diseño, contratación y seguimiento.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="section sage">
+    <div class="container split">
+      <div>
+        <h2>Cinco fases.<br /><em>El alcance que necesitas.</em></h2><p>
+          La propuesta de consultoría establece qué fases desarrollaremos, los entregables y la
+          información de partida. Cada proyecto tiene su propio alcance.
+        </p>
+      </div><ol class="phase-list" style="margin-top:0">
+        {
+          phases.map((phase) => (
+            <li>
+              <div>
+                <>
+                  <h3>{phase.title}</h3>
+                  <p>{phase.text}</p>
+                </>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Podemos empezar<br /><em>con una conversación.</em></h2><p>
+          Cuéntanos la ubicación, el tipo de edificio y la etapa en la que estás. Si tienes planos,
+          información de las superficies o consumos, acordaremos cómo compartirlos después del
+          primer contacto.
+        </p><p>No necesitas conocer todas las variables para consultarnos.</p>
+      </div><FAQ items={offer.faqs} />
+    </div>
+  </section>
+  <CTA
+    title="Dale una base técnica a tu idea."
+    text="Revisemos qué necesita tu proyecto y preparemos una propuesta de consultoría."
+    href="/contacto/?interes=consultoria"
+    label="Solicitar consultoría"
+  />
+</Layout>

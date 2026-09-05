@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/data';
+---
+
+<Layout
+  title="Privacidad de las solicitudes"
+  description="Información sobre los datos enviados a Geniez para atender solicitudes de consultoría y suministro."
+>
+  <section class="page-head">
+    <div class="container">
+      <h1>Privacidad de las solicitudes.</h1><p>
+        Información sobre el uso de los datos que compartes al contactar a Geniez BIPV Energy SAS.
+      </p>
+    </div>
+  </section><div class="container">
+    <div class="prose-wrap prose">
+      <h2>Quién atiende tus datos</h2><p>
+        Geniez BIPV Energy SAS, con ubicación en {site.address}. Puedes escribir a <a
+          href={`mailto:${site.email}`}>{site.email}</a
+        > para consultas relacionadas con tu información.
+      </p><h2>Qué información solicitamos y para qué</h2><p>
+        El formulario solicita nombre, correo, ubicación, interés y mensaje. Teléfono y empresa son
+        opcionales. Usamos esta información para responder tu consulta, comprender el proyecto y
+        preparar el contacto comercial que solicitas. El formulario no te suscribe a comunicaciones
+        publicitarias.
+      </p><h2>Cómo se procesa la solicitud</h2><p>
+        Cloudflare presta el alojamiento y la verificación contra envíos automatizados mediante
+        Turnstile. Resend procesa el envío del correo al equipo de Geniez. Las solicitudes se
+        reciben en el buzón comercial; no se guardan en el gestor de artículos de la web. Estos
+        proveedores pueden procesar información fuera de Colombia.
+      </p><h2>Conservación y solicitudes sobre tus datos</h2><p>
+        Conservamos la información durante la atención de tu solicitud y el seguimiento relacionado
+        con ella, sujeto a las obligaciones que correspondan. Puedes solicitar acceso,
+        actualización, corrección o eliminación, o consultar sobre la autorización otorgada,
+        escribiendo al correo indicado.
+      </p><h2>Canales externos</h2><p>
+        Si eliges WhatsApp o tu aplicación de correo, esos servicios procesan la comunicación
+        conforme a sus propias condiciones. Evita incluir datos sensibles o documentación
+        confidencial en el primer mensaje.
+      </p><h2>Medición de la web</h2><p>
+        Cuando está habilitado, Cloudflare Web Analytics permite conocer visitas y rendimiento. No
+        enviamos el contenido del formulario a la herramienta de medición.
+      </p>
+    </div>
+  </div>
+</Layout>

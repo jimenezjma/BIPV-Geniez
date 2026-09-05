@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../lib/data';
+---
+
+<Layout
+  title="Nuestro equipo y enfoque"
+  description="Conoce al equipo de Geniez BIPV Energy: arquitectura, ingeniería y acompañamiento fotovoltaico desde Cúcuta, Colombia."
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Inicio</a><span>/ Geniez</span></div><h1>
+        Arquitectura y energía.<br /><em>En la misma conversación.</em>
+      </h1><p>
+        Somos Geniez BIPV Energy. Desde Cúcuta, Colombia, conectamos la trayectoria arquitectónica
+        de nuestros fundadores con soluciones fotovoltaicas para los edificios.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Un equipo.<br /><em>Distintas perspectivas.</em></h2><p>
+          Arquitectura, consultoría técnica y evaluación comercial participan en las decisiones de
+          cada proyecto.
+        </p>
+      </div><div class="team-list">
+        {
+          site.team.map((member) => (
+            <div class="team-member">
+              <>
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
+              </>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section sage">
+    <div class="container split">
+      <div><h2>Acompañamiento directo.<br /><em>Capacidad compartida.</em></h2></div><div>
+        <p>
+          Realizamos consultoría de dimensionamiento, distribución de paneles semiflexibles y
+          supervisión directa. También acompañamos el diseño y la coordinación técnica.
+        </p><p>
+          La ejecución se desarrolla con terceros aliados, según la magnitud y las necesidades de
+          cada obra. Las responsabilidades y el alcance se definen desde la propuesta.
+        </p><p>Atendemos proyectos en Colombia y ofrecemos consultoría para Latinoamérica.</p>
+      </div>
+    </div>
+  </section><CTA />
+</Layout>

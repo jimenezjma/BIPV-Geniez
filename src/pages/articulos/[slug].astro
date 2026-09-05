@@ -1,0 +1,72 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CTA from '../../components/CTA.astro';
+import { articles } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await articles()).map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
+}
+interface Props {
+  article: CollectionEntry<'articles'>;
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { data } = article;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString(),
+  dateModified: (data.updated || data.date).toISOString(),
+  author: { '@type': 'Organization', name: data.author },
+  mainEntityOfPage: new URL(`/articulos/${data.slug}/`, Astro.site).href,
+  ...(data.image ? { image: new URL(data.image, Astro.site).href } : {}),
+};
+---
+
+<Layout title={data.title} description={data.description} schema={schema} image={data.image}>
+  <article>
+    <section class="page-head">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="/articulos/">Artículos</a><span>/ {data.category}</span>
+        </div><h1>{data.title}</h1><p>{data.description}</p><div class="article-meta">
+          <span>{data.author}</span><time datetime={data.date.toISOString()}
+            >{
+              data.date.toLocaleDateString('es-CO', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                timeZone: 'UTC',
+              })
+            }</time>
+        </div>
+      </div>
+    </section><div class="container">
+      <div class="prose-wrap">
+        {
+          data.image && (
+            <img
+              class="article-cover"
+              src={data.image}
+              alt={data.imageAlt || data.title}
+              width="1000"
+              height="650"
+            />
+          )
+        }<div class="prose"><Content /></div>
+      </div>
+    </div>
+  </article>
+  <CTA
+    title={data.related === 'paneles'
+      ? 'Conversemos sobre tu cubierta.'
+      : 'Apliquemos estas ideas a tu proyecto.'}
+    href={`/contacto/?interes=${data.related}`}
+    label={data.related === 'paneles' ? 'Solicitar cotización' : 'Solicitar consultoría'}
+  />
+</Layout>

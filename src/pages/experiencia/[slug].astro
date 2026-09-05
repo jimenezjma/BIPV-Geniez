@@ -1,0 +1,74 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CTA from '../../components/CTA.astro';
+import { projects } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await projects()).map((project) => ({
+    params: { slug: project.data.slug },
+    props: { project },
+  }));
+}
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<Layout title={data.title} description={data.description} image={data.image}>
+  <section class="page-head">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/experiencia/">Experiencia</a><span>/ {data.discipline}</span>
+      </div><h1>{data.title}</h1><p>{data.description}</p><div class="article-meta">
+        <span>{data.location}</span><span>{data.year}</span>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      {
+        data.image && (
+          <img
+            class="article-cover"
+            src={data.image}
+            alt={data.imageAlt || data.title}
+            width="1200"
+            height="800"
+          />
+        )
+      }<div class="prose-wrap">
+        <h2>El reto</h2><p>{data.challenge}</p><h2 style="margin-top:32px">
+          Nuestra participación
+        </h2><p>{data.participation}</p><div class="prose"><Content /></div>{
+          data.metrics.length > 0 && (
+            <div class="rule-list">
+              {data.metrics.map((metric) => (
+                <p>
+                  <strong>
+                    {metric.label}: {metric.value}
+                  </strong>
+                  <br />
+                  {metric.basis === 'measured' ? 'Resultado medido' : 'Estimación del proyecto'}
+                </p>
+              ))}
+            </div>
+          )
+        }
+      </div>{
+        data.gallery.length > 0 && (
+          <div class="gallery">
+            {data.gallery.map((item) => (
+              <figure>
+                <img src={item.image} alt={item.alt} width="800" height="600" loading="lazy" />
+                <figcaption>{item.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section><CTA />
+</Layout>

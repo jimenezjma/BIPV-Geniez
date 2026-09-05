@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Arrow from './Arrow.astro';
+interface Props {
+  items: CollectionEntry<'articles'>[];
+}
+const { items } = Astro.props;
+---
+
+<div class="article-list">
+  {
+    items.map((article) => (
+      <a class="article-row" href={`/articulos/${article.data.slug}/`}>
+        <>
+          <span class="article-category">{article.data.category}</span>
+          <div>
+            <>
+              <h3>{article.data.title}</h3>
+              <p>{article.data.description}</p>
+            </>
+          </div>
+          <Arrow />
+        </>
+      </a>
+    ))
+  }
+</div>
