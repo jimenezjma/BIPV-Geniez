@@ -8,6 +8,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://geniez.co',
   adapter: cloudflare({ imageService: 'compile' }),
+  // La web no usa sesiones: así no se crea un KV innecesario en Cloudflare.
+  session: false,
 
   i18n: {
     defaultLocale: 'es',

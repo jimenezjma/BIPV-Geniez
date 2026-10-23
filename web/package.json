@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types"
+    "generate-types": "wrangler types",
+    "deploy:preview": "astro build && node scripts/preview-noindex.mjs && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.0",

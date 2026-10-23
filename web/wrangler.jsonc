@@ -3,6 +3,9 @@
 	"compatibility_date": "2026-10-12",
 	"compatibility_flags": ["global_fetch_strictly_public"],
 	"name": "geniez-web",
+	// Cuenta de Cloudflare "Geniez"
+	"account_id": "23e3e5c19448df612421a1bcd5506353",
+	"workers_dev": true,
 	"main": "@astrojs/cloudflare/entrypoints/server",
 	"assets": {
 		"directory": "./dist",
