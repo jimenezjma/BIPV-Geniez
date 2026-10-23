@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+import { nav, isCurrent, cleanPath } from '../data/nav';
+
+interface Props {
+  /** En la Home la barra flota sobre el hero y el nombre grande ya está en pantalla. */
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const path = cleanPath(Astro.url.pathname);
+---
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class:list={['bar wrap', { 'bar--overlay': overlay }]}>
+  <a class="bar__brand" href="/" aria-label="Geniez BIPV Energy, inicio">
+    <Logo variant="completo" />
+  </a>
+
+  <nav class="bar__nav" aria-label="Principal">
+    {nav.map((item) => (
+      <a class="bar__link" href={item.href} aria-current={isCurrent(path, item.href) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+    <a class="button bar__action" href="/contacto" aria-current={path === '/contacto' ? 'page' : undefined}>Contacto</a>
+  </nav>
+
+  <details class="menu">
+    <summary class="menu__toggle">Menú</summary>
+    <div class="menu__panel">
+      <nav aria-label="Principal, móvil">
+        <a class="menu__link" href="/">Inicio</a>
+        {nav.map((item) => (
+          <a class="menu__link" href={item.href} aria-current={isCurrent(path, item.href) ? 'page' : undefined}>{item.label}</a>
+        ))}
+        <a class="menu__link" href="/contacto">Contacto</a>
+      </nav>
+    </div>
+  </details>
+</header>
+
+<style>
+  .bar { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1rem; }
+  .bar--overlay { position: absolute; inset: 0 0 auto; }
+  .bar__brand { display: block; width: 116px; flex: none; }
+  .bar--overlay { color: #fff; --logo-ink: #fff; --logo-green: var(--leaf); }
+  .bar--overlay .bar__action { background: #fff; color: var(--ink); }
+  .bar--overlay .bar__link { text-decoration-color: #fff; }
+  .bar__nav { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); font-size: var(--step-small); }
+  .bar__link { text-decoration: none; font-weight: 500; text-underline-offset: 0.35em; text-decoration-thickness: 2px; text-decoration-color: var(--accent); transition: color var(--t-hover) ease; }
+  .bar__link[aria-current='page'] { text-decoration-line: underline; }
+  .bar__action { min-height: 2.75rem; padding-inline: 1.1rem; font-size: var(--step-small); }
+  @media (hover: hover) and (pointer: fine) { .bar__link:hover { color: var(--accent); } .bar--overlay .bar__link:hover { color: #fff; text-decoration-line: underline; } .bar--overlay .bar__action:hover { background: var(--accent); color: var(--accent-ink); } }
+
+  .menu { display: none; }
+  @media (max-width: 63.99em) {
+    .bar__nav { display: none; }
+    .menu { display: block; }
+    .bar--overlay .menu__toggle { background: #fff; color: var(--ink); }
+    .bar--overlay .menu__panel { color: var(--ink); }
+    .menu__toggle { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; background: var(--ink); color: var(--bg); font-weight: 500; font-size: var(--step-small); }
+    .menu__toggle::-webkit-details-marker { display: none; }
+    .menu[open] .menu__toggle { background: var(--accent); color: var(--accent-ink); }
+    .menu:not([open]) .menu__panel { display: none; }
+    .menu__panel { position: fixed; inset: 4.75rem 0 0; background: var(--bg); padding: 1.5rem var(--margin) 3rem; overflow-y: auto; }
+    .menu__panel nav { display: grid; }
+    .menu__link { display: block; padding-block: 0.6rem; font-size: var(--step-mid); font-weight: 400; letter-spacing: var(--display-tracking); text-decoration: none; }
+    .menu__link[aria-current='page'] { color: var(--accent); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] .menu__panel { animation: menu-in var(--t-ui) var(--ease-out); }
+  }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+</style>

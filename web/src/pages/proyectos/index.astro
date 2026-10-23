@@ -1,0 +1,102 @@
+---
+import Page from '../../layouts/Page.astro';
+import PageHead from '../../components/PageHead.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import aerea from '../../assets/estudio/render/aerea-cubierta.jpg';
+import diagrama from '../../assets/estudio/diagrama.jpg';
+import bimsolar from '../../assets/estudio/bimsolar.jpg';
+
+const tira = [
+  { src: aerea, alt: 'Render aéreo de la vivienda energía cero con la cubierta solar sobre la terraza', pie: 'Vista aérea' },
+  { src: diagrama, alt: 'Diagrama de las superficies que generan en la vivienda energía cero', pie: 'Dónde genera' },
+  { src: bimsolar, alt: 'Modelo BIMsolar de la vivienda energía cero con su cálculo de generación', pie: 'Modelo energético' },
+];
+
+const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const n = (v: number, d = 1) => v.toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d });
+---
+
+<Page title="Proyectos" description="Proyectos y estudios de Geniez BIPV Energy, con sus datos: superficie, potencia, generación anual y la tecnología de cada superficie.">
+  <PageHead
+    title="Proyectos"
+    lead="Cada proyecto se presenta con sus datos: dónde está, qué genera y qué hizo Geniez en él. Los estudios se rotulan como estudios."
+  />
+
+  <section class="list" aria-label="Proyectos y estudios">
+    {proyectos.map((p, i) => (
+      <article class:list={['item wrap', { 'item--alt': i % 2 === 1 }]}>
+        <a class="item__img reveal-shutter" href={`/proyectos/${p.id}`} data-reveal tabindex="-1" aria-hidden="true">
+          <div class="shutter"><Image src={p.data.portada} alt="" widths={[800, 1280, 1800]} sizes="(min-width: 64em) 62vw, 100vw" loading={i === 0 ? 'eager' : 'lazy'} /></div>
+        </a>
+        <div class="item__text">
+          <h2 class="mid"><a class="item__link" href={`/proyectos/${p.id}`}>{p.data.titulo}</a></h2>
+          <p class="item__meta small">{p.data.estado} · {p.data.ubicacion}</p>
+          <p>{p.data.resumen}</p>
+          <dl class="item__figures nums">
+            <div><dt>{n(p.data.potencia_kwp, 2)} kWp</dt><dd>potencia</dd></div>
+            <div><dt>{n(p.data.generacion_mwh)} MWh</dt><dd>al año</dd></div>
+            {p.data.superficie_m2 && <div><dt>{n(p.data.superficie_m2)} m²</dt><dd>de módulos</dd></div>}
+          </dl>
+          <a class="button" href={`/proyectos/${p.id}`}>Ver el {p.data.estado === 'Estudio' ? 'estudio' : 'proyecto'}</a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="strip wrap" aria-label="Imágenes del estudio de la vivienda energía cero">
+    {tira.map((t, i) => (
+      <a class="strip__item" href="/proyectos/vivienda-energia-cero-cucuta" data-reveal style={`--i:${i}`}>
+        <span class="reveal-shutter strip__img" data-reveal style={`--i:${i}`}><span class="shutter"><Image src={t.src} alt={t.alt} widths={[480, 720, 960]} sizes="(min-width: 48em) 33vw, 100vw" /></span></span>
+        <span class="strip__pie">{t.pie}</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="next field-surface" aria-labelledby="next-title">
+    <div class="next__inner wrap">
+      <h2 id="next-title" class="head" data-reveal>Obras en camino</h2>
+      <div class="next__text">
+        <p class="lead" data-reveal style="--i:1">Estamos documentando las obras que ya ejecutamos, con fotografías y datos medidos. Se irán publicando aquí, una por una.</p>
+        <p data-reveal style="--i:2">¿Quieres ver un caso parecido al tuyo antes? Escríbenos y te contamos los proyectos que más se le acercan.</p>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .list { display: grid; gap: var(--section); padding-bottom: var(--section); }
+  .item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  .item__img { grid-column: 1 / 9; display: block; }
+  .item__img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 900ms var(--ease-soft); }
+  .item__text { grid-column: 9 / 13; display: grid; gap: 1.25rem; justify-items: start; }
+  .item--alt .item__img { grid-column: 5 / 13; grid-row: 1; }
+  .item--alt .item__text { grid-column: 1 / 5; grid-row: 1; }
+  .item__meta { color: var(--accent-press); font-weight: 500; }
+  .item__link { text-decoration: none; }
+  .item__figures { display: grid; gap: 0.6rem; margin-block: 0.5rem; }
+  .item__figures div { display: flex; gap: 0.6rem; align-items: baseline; }
+  .item__figures dt { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.02em; }
+  .item__figures dd { color: var(--muted); }
+  @media (hover: hover) and (pointer: fine) {
+    .item__img:hover img { transform: scale(1.02); }
+    .item__link:hover { color: var(--accent); }
+  }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); padding-bottom: var(--section); margin-top: calc(var(--section) * -0.5); }
+  .strip__item { display: grid; gap: 0.6rem; text-decoration: none; }
+  .strip__img, .strip__img .shutter { display: block; }
+  .strip__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; transition: transform 900ms var(--ease-soft); }
+  .strip__pie { font-weight: 500; }
+  @media (hover: hover) and (pointer: fine) { .strip__item:hover img { transform: scale(1.02); } .strip__item:hover .strip__pie { color: var(--accent); } }
+  @media (max-width: 47.99em) { .strip { grid-template-columns: 1fr; margin-top: 0; } }
+  .next__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--section); }
+  .next__inner h2 { grid-column: 1 / 6; }
+  .next__text { grid-column: 7 / 13; display: grid; gap: 1.5rem; }
+  .next__text .lead { max-width: 32ch; }
+  @media (max-width: 63.99em) {
+    .item__img, .item__text, .item--alt .item__img, .item--alt .item__text { grid-column: 1 / -1; grid-row: auto; }
+    .item__text { margin-top: 2rem; }
+    .next__inner h2, .next__text { grid-column: 1 / -1; }
+    .next__text { margin-top: 2rem; }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import { contacto } from '../data/contacto';
+
+interface Props {
+  word?: string;
+  line?: string;
+  href?: string;
+}
+const {
+  word = 'Hablemos',
+  line = `Te responde el equipo de Geniez por WhatsApp, al ${contacto.whatsapp}.`,
+  href = contacto.whatsappHref,
+} = Astro.props;
+---
+
+<a class="cta" href={href}>
+  <span class="cta__line">{line}</span>
+  <svg class="cta__arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 34 34 14M17 14h17v17" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square" /></svg>
+  <span class="cta__word">{word}</span>
+</a>
+
+<style>
+  .cta { position: relative; display: block; width: min(100% - var(--margin) * 2, var(--container)); margin: 0 auto var(--flow); border-radius: var(--radius-panel); min-height: 56svh; background: var(--accent); color: var(--accent-ink); text-decoration: none; overflow: hidden; }
+  .cta__line { position: absolute; top: clamp(1.5rem, 3vw, 2.5rem); left: clamp(1.5rem, 3vw, 2.5rem); font-size: var(--step-lead); max-width: 30ch; line-height: 1.3; letter-spacing: -0.015em; }
+  .cta__arrow { position: absolute; top: clamp(1.5rem, 3vw, 2.5rem); right: clamp(1.5rem, 3vw, 2.5rem); width: 48px; height: 48px; transition: transform var(--t-ui) var(--ease-out); }
+  .cta__word { position: absolute; left: calc(clamp(1.5rem, 3vw, 2.5rem) - 0.04em); bottom: clamp(1.25rem, 2.5vw, 2rem); font-size: min(19vw, 15.5rem); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 0.8; white-space: nowrap; }
+  .cta:hover, .cta:focus-visible { background: var(--forest); color: #fff; }
+  .cta:hover .cta__arrow, .cta:focus-visible .cta__arrow { transform: translate(4px, -4px); }
+  .cta:focus-visible { outline-offset: -6px; outline-color: var(--accent); }
+  @media (max-width: 47.99em) {
+    .cta { min-height: 46svh; }
+    .cta__line { max-width: 20ch; }
+    .cta__arrow { width: 32px; height: 32px; }
+    .cta__word { font-size: 21vw; }
+  }
+</style>

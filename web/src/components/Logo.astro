@@ -1,0 +1,22 @@
+---
+// Logo trazado del PNG original (provisional hasta recibir el vector).
+// Los colores salen de --logo-ink y --logo-green, así sirve en cualquier campo.
+import completo from '../assets/logo-geniez.svg?raw';
+import logotipo from '../assets/wordmark-geniez.svg?raw';
+import simbolo from '../assets/simbolo-hoja.svg?raw';
+
+interface Props {
+  variant?: 'completo' | 'logotipo' | 'simbolo';
+  class?: string;
+  label?: string;
+}
+const { variant = 'completo', class: className, label = 'Geniez BIPV Energy' } = Astro.props;
+const svg = { completo, logotipo, simbolo }[variant].replace(/aria-label="[^"]*"/, `aria-label="${label}"`);
+---
+
+<span class:list={['logo', className]} set:html={svg} />
+
+<style>
+  .logo { display: block; line-height: 0; }
+  .logo :global(svg) { width: 100%; height: auto; }
+</style>

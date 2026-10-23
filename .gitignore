@@ -1,14 +1,17 @@
-node_modules/
-dist/
-.astro/
-.wrangler/
+# Local tooling and generated output
+.claude/
+.taste-skill/
+.vscode/
+**/node_modules/
+**/dist/
+**/.astro/
+**/.wrangler/
+**/.taste-skill/
+**/.vscode/
+
+# Local environment and logs
 .env
 .env.*
-!.env.example
 .dev.vars
 .dev.vars.*
-!.dev.vars.example
-test-results/
-.impeccable/review/
-.impeccable/config.local.json
-.codex/hooks.json
+*.log

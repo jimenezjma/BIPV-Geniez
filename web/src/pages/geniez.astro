@@ -1,0 +1,133 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import Logo from '../components/Logo.astro';
+import { Image } from 'astro:assets';
+import { contacto } from '../data/contacto';
+import victor from '../assets/equipo/victor.png';
+import eugenia from '../assets/equipo/eugenia.png';
+import hebert from '../assets/equipo/hebert.png';
+import vista3 from '../assets/estudio/render/aerea-fachada.jpg';
+
+const equipo = [
+  { nombre: 'Víctor Raúl Muñoz Pérez', rol: 'Gerente general', img: victor },
+  { nombre: 'Eugenia Jiménez', rol: 'Arquitectura y diseño', img: eugenia },
+  { nombre: 'Hebert Muñoz', rol: 'Ingeniería y consultoría técnica', img: hebert },
+];
+
+const principios = [
+  { t: 'Arquitectura primero', d: 'La tecnología se adapta al diseño, no al revés. El edificio tiene que seguir siendo el que imaginó su arquitecto.' },
+  { t: 'Cada cifra con su fuente', d: 'Potencia, generación y ahorro salen de un cálculo con datos reales de la ubicación, y decimos con qué herramienta se hizo.' },
+  { t: 'Todo el recorrido', d: 'De la viabilidad a la puesta en marcha. Quien calcula el sistema es quien lo diseña y lo acompaña en obra.' },
+  { t: 'Explicar antes de vender', d: 'La fotovoltaica integrada todavía es nueva para muchos. Contarla bien es parte de nuestro trabajo.' },
+];
+---
+
+<Page title="Geniez" description="Geniez BIPV Energy es una empresa de Cúcuta que une arquitectura e ingeniería para que los edificios generen su propia energía. Conoce al equipo.">
+  <PageHead
+    title="Geniez"
+    lead="Una empresa de Cúcuta que une arquitectura e ingeniería para que los edificios generen su propia energía."
+    image={vista3}
+    alt="Render aéreo de la vivienda energía cero, con la celosía vertical y los balcones con barandilla de vidrio"
+    caption="Estudio de la vivienda energía cero, Cúcuta."
+  />
+
+  <section class="about wrap">
+    <p class="about__statement" data-reveal>
+      Integramos módulos solares en fachadas, cubiertas y otros elementos del edificio, para que generar energía, verse bien y funcionar sean la misma decisión.
+    </p>
+    <div class="about__text">
+      <p data-reveal style="--i:1">Ayudamos a nuestros clientes a mejorar la eficiencia energética de sus edificaciones, reducir su huella de carbono y cumplir estándares de construcción sostenible.</p>
+      <p data-reveal style="--i:2">Cada proyecto es una oportunidad para hacer espacios más inteligentes y responsables con el medio ambiente, sin comprometer el diseño.</p>
+    </div>
+  </section>
+
+  <section class="name field-deep" aria-labelledby="name-title">
+    <div class="name__inner wrap">
+      <div class="name__logo" data-reveal><Logo variant="completo" /></div>
+      <div class="name__text">
+        <h2 id="name-title" class="mid" data-reveal>La energía, dentro del nombre</h2>
+        <p data-reveal style="--i:1">En g<strong>en</strong>iez, las letras «en» van en verde, y vuelven en «<strong>en</strong>ergy». La energía no se pone encima de la palabra: forma parte de ella. Es lo que hacemos con los edificios.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="team wrap" aria-labelledby="team-title">
+    <h2 id="team-title" class="head team__title" data-reveal>El equipo</h2>
+    <ul class="team__list">
+      {equipo.map((p, i) => (
+        <li class="person" data-reveal style={`--i:${i}`}>
+          <Image src={p.img} alt={`Retrato de ${p.nombre}`} widths={[367]} sizes="(min-width: 48em) 25vw, 60vw" />
+          <p class="person__name">{p.nombre}</p>
+          <p class="person__role">{p.rol}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ideas field-surface" aria-labelledby="ideas-title">
+    <div class="ideas__inner wrap">
+      <h2 id="ideas-title" class="head ideas__title" data-reveal>Cómo pensamos</h2>
+      <dl class="ideas__list">
+        {principios.map((p, i) => (
+          <div class="idea" data-reveal style={`--i:${i}`}>
+            <dt class="mid">{p.t}</dt>
+            <dd>{p.d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="where wrap" aria-labelledby="where-title">
+    <h2 id="where-title" class="head" data-reveal>Desde Cúcuta</h2>
+    <div class="where__text">
+      <p class="lead" data-reveal style="--i:1">{contacto.direccion}<br />{contacto.ciudad}</p>
+      <p data-reveal style="--i:2">Trabajamos en toda Colombia y también fuera del país. A 7,93° de latitud norte, nuestra ciudad nos enseñó que en el trópico todas las caras del edificio reciben sol.</p>
+      <a class="link where__link" href="/contacto" data-reveal style="--i:3">Cómo llegar y contacto</a>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; padding-block: var(--section); align-items: start; }
+  .about__statement { grid-column: 1 / 8; font-size: var(--step-lead); line-height: 1.3; letter-spacing: -0.025em; font-weight: 500; max-width: 34ch; }
+  .about__text { grid-column: 9 / 13; display: grid; gap: 1rem; }
+
+  .name__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; padding-block: var(--section); align-items: center; }
+  .name__logo { grid-column: 1 / 8; }
+  .name__text { grid-column: 9 / 13; display: grid; gap: 1.5rem; }
+  .name__text p { color: var(--deep-muted); }
+  .name__text strong { color: var(--leaf); font-weight: 600; }
+
+  .team { padding-block: var(--section); }
+  .team__title { margin-bottom: 4rem; }
+  .team__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; }
+  .person { display: grid; gap: 0.25rem; align-content: start; }
+  .person:nth-child(1) { grid-column: 1 / 4; }
+  .person:nth-child(2) { grid-column: 5 / 8; margin-top: 10vh; }
+  .person:nth-child(3) { grid-column: 9 / 12; margin-top: 4vh; }
+  .person img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 0.75rem; }
+  .person__name { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.015em; }
+  .person__role { color: var(--muted); }
+
+  .ideas__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--section); align-items: start; }
+  .ideas__title { grid-column: 1 / 5; }
+  .ideas__list { grid-column: 6 / 13; display: grid; gap: 3rem; }
+  .idea dd { margin-top: 0.75rem; max-width: 46ch; }
+
+  .where { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--section); align-items: start; }
+  .where h2 { grid-column: 1 / 6; }
+  .where__text { grid-column: 7 / 13; display: grid; gap: 1.5rem; justify-items: start; }
+  .where__link { font-weight: 500; }
+
+  @media (max-width: 63.99em) {
+    .about__statement, .about__text, .name__logo, .name__text, .ideas__title, .ideas__list, .where h2, .where__text { grid-column: 1 / -1; }
+    .ideas__list, .where__text { margin-top: 2.5rem; }
+  }
+  @media (max-width: 47.99em) {
+
+    .person:nth-child(1), .person:nth-child(2), .person:nth-child(3) { grid-column: 1 / 9; margin-top: 0; }
+    .person:nth-child(2) { grid-column: 5 / -1; }
+  }
+</style>

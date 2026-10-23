@@ -1,0 +1,54 @@
+---
+// El proceso impreso como un informe: etapas a la izquierda, lo que se entrega a la derecha.
+interface Props {
+  title?: string;
+  text?: string;
+  link?: { href: string; label: string };
+}
+const {
+  title = 'Un solo proceso',
+  text = 'Los servicios de Geniez se contratan juntos o por separado, pero forman un solo recorrido: desde la primera idea hasta un edificio que genera.',
+  link,
+} = Astro.props;
+---
+
+<section class="process field-plate">
+  <div class="process__inner wrap">
+    <div class="process__head">
+      <h2 class="head" data-reveal>{title}</h2>
+      <p data-reveal style="--i:1">{text}</p>
+      {link && <a class="link process__link" href={link.href} data-reveal style="--i:2">{link.label}</a>}
+    </div>
+    <div class="slip nums" data-reveal style="--i:2">
+      <h3 class="slip__group">Antes de diseñar</h3>
+      <p class="slip__row"><span>Viabilidad y costos</span><i aria-hidden="true"></i><span>Informe</span></p>
+      <p class="slip__row"><span>Dimensionamiento</span><i aria-hidden="true"></i><span>kWp y MWh/año</span></p>
+      <h3 class="slip__group">Mientras se diseña</h3>
+      <p class="slip__row"><span>Diseño integrado</span><i aria-hidden="true"></i><span>Modelo 3D</span></p>
+      <p class="slip__row"><span>Ingeniería</span><i aria-hidden="true"></i><span>Planos</span></p>
+      <h3 class="slip__group">En obra</h3>
+      <p class="slip__row"><span>Ejecución</span><i aria-hidden="true"></i><span>Sistema operando</span></p>
+      <p class="slip__end"><span>Un edificio que genera</span><span>desde el primer día</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--section); align-items: start; }
+  .process__head { grid-column: 1 / 6; display: grid; gap: 1.5rem; justify-items: start; }
+  .process__head p { max-width: 32ch; }
+  .process__link { font-weight: 500; }
+  .slip { grid-column: 7 / 13; width: 100%; max-width: 500px; background: var(--bg); padding: 2rem 2rem 3.25rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 96% 100%, 92% calc(100% - 14px), 88% 100%, 84% calc(100% - 14px), 80% 100%, 76% calc(100% - 14px), 72% 100%, 68% calc(100% - 14px), 64% 100%, 60% calc(100% - 14px), 56% 100%, 52% calc(100% - 14px), 48% 100%, 44% calc(100% - 14px), 40% 100%, 36% calc(100% - 14px), 32% 100%, 28% calc(100% - 14px), 24% 100%, 20% calc(100% - 14px), 16% 100%, 12% calc(100% - 14px), 8% 100%, 4% calc(100% - 14px), 0 100%); }
+  .slip__group { font-size: var(--step-body); font-weight: 600; letter-spacing: 0; margin-top: 1.75rem; margin-bottom: 0.5rem; }
+  .slip__group:first-child { margin-top: 0; }
+  .slip__row { display: flex; align-items: baseline; gap: 0.5rem; padding-block: 0.3rem; max-width: none; }
+  .slip__row span { white-space: nowrap; }
+  .slip__row span:last-child { text-align: right; }
+  .slip__row i { flex: 1; min-width: 1.5rem; height: 4px; align-self: center; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Ccircle cx='2' cy='2' r='2' fill='%2359535a'/%3E%3C/svg%3E") 0 50% / 8px 4px repeat-x; }
+  .slip__end { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 44px; margin: 1.75rem -2rem 0; padding-inline: 2rem; background: var(--ink); color: var(--bg); font-weight: 500; max-width: none; }
+  @media (max-width: 47.99em) {
+    .process__head, .slip { grid-column: 1 / -1; }
+    .slip { margin-top: 2.5rem; padding-inline: 1.25rem; max-width: none; }
+    .slip__end { margin-inline: -1.25rem; padding-inline: 1.25rem; }
+  }
+</style>

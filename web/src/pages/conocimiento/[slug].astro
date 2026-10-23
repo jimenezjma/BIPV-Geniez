@@ -1,0 +1,85 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+
+export async function getStaticPaths() {
+  const articulos = await getCollection('articulos', ({ data }) => !data.borrador);
+  return articulos.map((a) => ({ params: { slug: a.id }, props: { a, todos: articulos } }));
+}
+
+const { a, todos } = Astro.props;
+const { Content } = await render(a);
+const fecha = a.data.fecha.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const otros = todos.filter((x) => x.id !== a.id).slice(0, 3);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.data.titulo,
+  description: a.data.resumen,
+  datePublished: a.data.fecha.toISOString(),
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Geniez BIPV Energy', '@id': 'https://geniez.co/#empresa' },
+  publisher: { '@id': 'https://geniez.co/#empresa' },
+};
+---
+
+<Page title={a.data.titulo} description={a.data.resumen}>
+  <article class="post">
+    <header class="post__head wrap">
+      <h1 class="head post__title" data-reveal>{a.data.titular}</h1>
+      <div class="post__lead" data-reveal style="--i:1">
+        <p class="lead">{a.data.resumen}</p>
+        <p class="post__meta">{a.data.tipo} · {fecha} · <a class="link" href="/conocimiento">Conocimiento</a></p>
+      </div>
+    </header>
+    <figure class="post__cover container">
+      <div class="reveal-shutter" data-reveal style="--i:2"><div class="shutter"><Image src={a.data.portada} alt={a.data.portada_alt} widths={[800, 1280, 1800]} sizes="100vw" loading="eager" /></div></div>
+      {a.data.portada_pie && <figcaption class="small muted">{a.data.portada_pie}</figcaption>}
+    </figure>
+    <div class="post__body wrap">
+      <div class="prose prose-wide-table" data-reveal><Content /></div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </article>
+
+  <section class="more field-surface" aria-labelledby="more-title">
+    <div class="more__inner wrap">
+      <h2 id="more-title" class="mid">Sigue leyendo</h2>
+      <ul class="more__list">
+        {otros.map((o) => (
+          <li data-reveal><a class="more__row" href={`/conocimiento/${o.id}`}><span class="more__img reveal-shutter" data-reveal><span class="shutter"><Image src={o.data.portada} alt="" widths={[400, 640, 900]} sizes="(min-width: 48em) 31vw, 100vw" /></span></span><span class="more__name">{o.data.titular}</span><span class="more__sum">{o.data.resumen}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .post__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 1.5rem; padding-top: clamp(4rem, 10vw, 9rem); padding-bottom: clamp(3rem, 6vw, 5rem); align-items: end; }
+  .post__title { grid-column: 1 / 8; }
+  .post__lead { grid-column: 8 / 13; }
+  .post__lead .lead { max-width: 32ch; }
+  .post__meta { margin-top: 1rem; color: var(--muted); }
+  .post__cover { padding-bottom: var(--section); }
+  .post__cover img { width: 100%; height: min(72svh, 52vw); object-fit: cover; background: #fff; }
+  .post__cover .shutter { border-radius: var(--radius-panel); overflow: hidden; }
+  .post__cover figcaption { padding-top: 0.75rem; }
+  .post__body { padding-bottom: var(--section); }
+  .post__body .prose { margin-left: calc((100% - var(--gutter) * 11) / 12 * 2 + var(--gutter) * 2); }
+
+  .more__inner { padding-block: var(--section); display: grid; gap: 3rem; }
+  .more__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+  .more__row { display: grid; gap: 0.5rem; text-decoration: none; align-content: start; }
+  .more__img, .more__img .shutter { display: block; margin-bottom: 0.5rem; }
+  .more__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; transition: transform 900ms var(--ease-soft); }
+  @media (hover: hover) and (pointer: fine) { .more__row:hover img { transform: scale(1.02); } }
+  .more__name { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.015em; transition: color var(--t-hover) ease; }
+  @media (hover: hover) and (pointer: fine) { .more__row:hover .more__name { color: var(--accent); } }
+  @media (max-width: 63.99em) {
+    .post__title, .post__lead { grid-column: 1 / -1; }
+    .more__list { grid-template-columns: 1fr; gap: 2.5rem; }
+    .post__body .prose { margin-left: 0; }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import { Image } from 'astro:assets';
+import { soluciones } from '../data/soluciones';
+---
+
+<Page title="Soluciones" description="Cubiertas y tejas solares, fachadas solares, vidrio fotovoltaico, pérgolas y barandillas, sistemas BAPV y soluciones a medida: así puede generar energía un edificio.">
+  <PageHead
+    title="Soluciones"
+    lead="Seis formas de que un edificio genere. Cuatro se integran en la arquitectura, una se añade a lo que ya existe y la última se diseña para un solo proyecto."
+  />
+
+  <section class="index wrap" aria-label="Índice de soluciones">
+    <ul class="index__list">
+      {soluciones.map((s, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <a class="index__row" href={`#${s.id}`} data-preview={s.id}>
+            <span class="index__name">{s.nombre}</span>
+            <span class="index__frase">{s.frase}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="index__frame" aria-hidden="true">
+      {soluciones.map((s, i) => (
+        <Image class:list={['index__img', { 'is-on': i === 0 }]} data-img={s.id} src={s.img} alt="" widths={[480, 720]} sizes="30vw" />
+      ))}
+    </div>
+  </section>
+
+  <div class="blocks">
+    {soluciones.map((s) => (
+      <section class="block wrap" id={s.id} aria-labelledby={`h-${s.id}`}>
+        <figure class="block__img reveal-shutter" data-reveal>
+          <div class="shutter"><Image src={s.img} alt={s.alt} widths={[640, 960, 1280]} sizes="(min-width: 48em) 50vw, 100vw" /></div>
+        </figure>
+        <div class="block__text">
+          <h2 id={`h-${s.id}`} class="mid" data-reveal>{s.nombre}</h2>
+          <p class="lead" data-reveal style="--i:1">{s.frase}</p>
+          <p data-reveal style="--i:2">{s.texto}</p>
+          <ul class="block__tech" data-reveal style="--i:3">
+            {s.tecnologias.map((t) => <li>{t}</li>)}
+          </ul>
+          {s.enEstudio && (
+            <p class="block__dato nums" data-reveal style="--i:4">
+              <a class="link" href="/proyectos/vivienda-energia-cero-cucuta">En el estudio de la vivienda energía cero</a>: {s.enEstudio}
+            </p>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="compare field-deep" aria-labelledby="compare-title">
+    <div class="compare__inner wrap">
+      <div class="compare__head">
+        <h2 id="compare-title" class="head" data-reveal>BIPV o BAPV</h2>
+        <p data-reveal style="--i:1">Integrar o añadir. No compiten: muchas veces el mejor proyecto combina las dos. Esta es la diferencia.</p>
+      </div>
+      <div class="compare__table" data-reveal style="--i:2">
+        <table>
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Aspecto</span></th><th scope="col">BIPV, integrada</th><th scope="col">BAPV, añadida</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Qué es</th><td>El módulo sustituye a un material del edificio</td><td>El módulo se monta sobre el edificio terminado</td></tr>
+            <tr><th scope="row">Ejemplos</th><td>Teja solar, vidrio fotovoltaico, fachada solar</td><td>Paneles sobre estructura en cubierta</td></tr>
+            <tr><th scope="row">Cuándo se decide</th><td>En el diseño del proyecto</td><td>En cualquier momento</td></tr>
+            <tr><th scope="row">Además de energía</th><td>Cierra, protege, da sombra y se ve como arquitectura</td><td>Solo energía</td></tr>
+            <tr><th scope="row">Mejor para</th><td>Obra nueva y renovaciones de fachada o cubierta</td><td>Edificios existentes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  const frame = document.querySelector<HTMLElement>('.index__frame');
+  document.querySelectorAll<HTMLAnchorElement>('[data-preview]').forEach((row) => {
+    const show = () => {
+      frame?.querySelectorAll<HTMLElement>('[data-img]').forEach((img) => img.classList.toggle('is-on', img.dataset.img === row.dataset.preview));
+    };
+    row.addEventListener('mouseenter', show);
+    row.addEventListener('focus', show);
+  });
+</script>
+
+<style>
+  .index { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-bottom: var(--section); }
+  .index__list { grid-column: 1 / 8; list-style: none; margin: 0; padding: 0; }
+  .index__row { display: grid; gap: 0.2rem; padding-block: 0.9rem; text-decoration: none; transition: opacity var(--t-hover) ease; }
+  .index__name { font-size: var(--step-head); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 1.02; transition: color var(--t-hover) ease; }
+  .index__frase { color: var(--muted); }
+  .index__frame { grid-column: 9 / 13; position: sticky; top: 6rem; align-self: start; aspect-ratio: 4 / 5; background: #fff; overflow: hidden; }
+  .index__frame :global(.index__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--t-ui) ease; }
+  .index__frame :global(.index__img.is-on) { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .index__list:hover .index__row:not(:hover) { opacity: 0.45; }
+    .index__row:hover .index__name { color: var(--accent); }
+  }
+
+  .blocks { display: grid; gap: var(--section); padding-bottom: var(--section); }
+  .block { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; scroll-margin-top: 2rem; }
+  .block__img { grid-column: 1 / 7; }
+  .block__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+  .block__text { grid-column: 8 / 13; display: grid; gap: 1.25rem; align-content: start; }
+  .block:nth-child(even) .block__img { grid-column: 7 / 13; grid-row: 1; }
+  .block:nth-child(even) .block__text { grid-column: 1 / 6; grid-row: 1; }
+  .block__tech { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .block__tech li { background: var(--surface); padding: 0.4rem 0.75rem; font-size: var(--step-small); font-weight: 500; }
+  .block__dato { color: var(--muted); }
+
+  .compare__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; padding-block: var(--section); }
+  .compare__head { grid-column: 1 / 5; display: grid; gap: 1.5rem; align-content: start; }
+  .compare__head p { color: var(--deep-muted); max-width: 32ch; }
+  .compare__table { grid-column: 6 / 13; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; vertical-align: top; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid color-mix(in srgb, var(--deep-ink) 22%, transparent); }
+  thead th { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.015em; color: var(--leaf); }
+  tbody th { font-weight: 500; color: var(--deep-muted); width: 24%; }
+
+  @media (max-width: 63.99em) {
+    .index__list { grid-column: 1 / -1; }
+    .index__frame { display: none; }
+    .block__img, .block__text, .block:nth-child(even) .block__img, .block:nth-child(even) .block__text { grid-column: 1 / -1; grid-row: auto; }
+    .block__text { margin-top: 2rem; }
+    .compare__head, .compare__table { grid-column: 1 / -1; }
+  }
+  @media (max-width: 47.99em) {
+    .blocks { gap: 96px; }
+    th, td { padding-right: 0.75rem; font-size: var(--step-small); }
+    thead th { font-size: var(--step-body); }
+  }
+</style>

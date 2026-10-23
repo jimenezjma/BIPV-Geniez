@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /identidad
+
+Sitemap: https://geniez.co/sitemap-index.xml

@@ -1,0 +1,75 @@
+---
+import Page from '../../layouts/Page.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+const articulos = (await getCollection('articulos', ({ data }) => !data.borrador)).sort(
+  (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
+);
+const guia = articulos.find((a) => a.data.destacado) ?? articulos[0];
+const resto = articulos.filter((a) => a.id !== guia.id);
+const fecha = (d: Date) => d.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Page title="Conocimiento" description="Guías y artículos de Geniez sobre fotovoltaica integrada a la arquitectura: qué es BIPV, diferencias con BAPV, diseño con el sol y arquitectura solar.">
+  <PageHead
+    title="Conocimiento"
+    lead="La fotovoltaica integrada todavía es nueva para muchos. Aquí la explicamos sin jerga: qué es, dónde se usa y cuándo conviene decidirla."
+  />
+
+  <section class="guide field-deep" aria-labelledby="guide-title">
+    <a class="guide__inner wrap" href={`/conocimiento/${guia.id}`}>
+      <h2 id="guide-title" class="display guide__title">{guia.data.titular}</h2>
+      <div class="guide__img reveal-shutter" data-reveal><div class="shutter"><Image src={guia.data.portada} alt={guia.data.portada_alt} widths={[640, 960, 1300]} sizes="(min-width: 64em) 58vw, 100vw" loading="eager" /></div></div>
+      <div class="guide__text">
+        <p class="lead">{guia.data.resumen}</p>
+        <p class="guide__meta">{guia.data.tipo} · {fecha(guia.data.fecha)}</p>
+        <span class="button guide__button">Leer la guía</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="list wrap" aria-labelledby="list-title">
+    <h2 id="list-title" class="mid list__title" data-reveal>Artículos</h2>
+    <ul class="list__items">
+      {resto.map((a, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <a class="row" href={`/conocimiento/${a.id}`}>
+            <span class="row__img reveal-shutter" data-reveal><span class="shutter"><Image src={a.data.portada} alt="" widths={[360, 560]} sizes="(min-width: 64em) 22vw, 100vw" /></span></span>
+            <span class="row__name">{a.data.titular}</span>
+            <span class="row__summary">{a.data.resumen} <span class="row__date">{fecha(a.data.fecha)}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .guide__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2.5rem; padding-block: var(--section); text-decoration: none; align-items: end; }
+  .guide__title { grid-column: 1 / -1; color: var(--leaf); transition: color var(--t-hover) ease; }
+  .guide__img { grid-column: 1 / 8; display: block; }
+  .guide__img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #fff; }
+  .guide__text { grid-column: 8 / 13; display: grid; gap: 1.25rem; justify-items: start; }
+  .guide__meta { color: var(--deep-muted); }
+  .guide__button { background: var(--leaf); color: var(--deep); }
+  @media (hover: hover) and (pointer: fine) { .guide__inner:hover .guide__title { color: var(--deep-ink); } .guide__inner:hover .guide__button { background: var(--deep-ink); } }
+
+  .list { padding-block: var(--section); }
+  .list__title { margin-bottom: 3rem; }
+  .list__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0.5rem; padding-block: 1.75rem; text-decoration: none; align-items: baseline; transition: background-color var(--t-hover) ease; }
+  .row__img { grid-column: 1 / 4; display: block; align-self: start; }
+  .row__img .shutter { display: block; }
+  .row__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+  .row__name { grid-column: 4 / 9; align-self: start; font-size: var(--step-head); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 1.02; transition: color var(--t-hover) ease; }
+  .row__summary { grid-column: 9 / 13; align-self: start; }
+  .row__date { display: block; margin-top: 0.75rem; color: var(--muted); font-size: var(--step-small); }
+  @media (hover: hover) and (pointer: fine) { .row:hover .row__name { color: var(--accent); } }
+  @media (max-width: 63.99em) {
+    .guide__title, .guide__img, .guide__text { grid-column: 1 / -1; }
+    .row__img, .row__name, .row__summary { grid-column: 1 / -1; }
+    .row__img { margin-bottom: 0.75rem; }
+  }
+</style>

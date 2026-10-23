@@ -1,0 +1,30 @@
+---
+import Page from '../layouts/Page.astro';
+import { nav } from '../data/nav';
+import { Image } from 'astro:assets';
+import vista3 from '../assets/estudio/render/jardin-posterior.jpg';
+---
+
+<Page title="Página no encontrada" description="Esta página no existe o cambió de dirección." noindex>
+  <section class="nf wrap">
+    <h1 class="display nf__title">Esta página no genera</h1>
+    <div class="nf__text">
+      <p class="lead">La dirección no existe o cambió con la web nueva. Desde aquí puedes seguir:</p>
+      <ul class="nf__links">
+        <li><a class="link" href="/">Inicio</a></li>
+        {nav.map((n) => <li><a class="link" href={n.href}>{n.label}</a></li>)}
+        <li><a class="link" href="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </section>
+  <figure class="nf__img"><Image src={vista3} alt="Render de la fachada posterior de la vivienda energía cero desde el jardín" widths={[800, 1400]} sizes="100vw" /></figure>
+</Page>
+
+<style>
+  .nf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; padding-block: clamp(4rem, 10vw, 9rem) var(--section); align-items: end; }
+  .nf__title { grid-column: 1 / 9; }
+  .nf__text { grid-column: 9 / 13; display: grid; gap: 1.5rem; }
+  .nf__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: var(--step-lead); font-weight: 500; }
+  .nf__img img { width: 100%; height: min(70svh, 50vw); object-fit: cover; }
+  @media (max-width: 63.99em) { .nf__title, .nf__text { grid-column: 1 / -1; } }
+</style>

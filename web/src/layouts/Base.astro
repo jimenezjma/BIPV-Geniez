@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { contacto } from '../data/contacto';
+import { cleanPath } from '../data/nav';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Imagen para compartir en redes (ruta pública). */
+  ogImage?: string;
+}
+const { title, description, noindex = false, ogImage = '/og-geniez.jpg' } = Astro.props;
+const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site);
+const fullTitle = title === 'Geniez' ? 'Geniez BIPV Energy · Energía solar integrada a la arquitectura' : `${title} · Geniez BIPV Energy`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': 'https://geniez.co/#empresa',
+  name: contacto.razonSocial,
+  alternateName: 'Geniez',
+  url: 'https://geniez.co/',
+  logo: 'https://geniez.co/logo-geniez.svg',
+  image: new URL(ogImage, Astro.site).href,
+  description: 'Diseño, ingeniería y ejecución de sistemas fotovoltaicos integrados a la arquitectura (BIPV) en fachadas, cubiertas, vidrio y pérgolas.',
+  telephone: '+57 607 570 4939',
+  email: contacto.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Calle 3 No. 7E-90, Quinta Oriental',
+    addressLocality: 'Cúcuta',
+    addressRegion: 'Norte de Santander',
+    addressCountry: 'CO',
+  },
+  areaServed: ['Colombia', 'América Latina'],
+  sameAs: [contacto.instagram, contacto.linkedin, contacto.youtube],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
+    <meta name="theme-color" content="#f2f4f0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="Geniez BIPV Energy" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/reveal.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  overlay?: boolean;
+  cta?: boolean;
+  invitation?: string;
+  noindex?: boolean;
+}
+const { title, description, overlay = false, cta = true, invitation, noindex } = Astro.props;
+---
+
+<Base title={title} description={description} noindex={noindex}>
+  <Header overlay={overlay} />
+  <main id="contenido">
+    <slot />
+  </main>
+  {cta && <CtaBand />}
+  <Footer invitation={invitation} />
+</Base>

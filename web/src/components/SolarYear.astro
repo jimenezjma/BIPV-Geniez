@@ -1,0 +1,99 @@
+---
+// El año solar de Cúcuta: la tabla mensual de PVWatts de la cubierta del estudio, como control.
+import { anoSolar, anual, fmt } from '../data/estudio';
+
+interface Props {
+  intro?: string;
+  /** Panel redondeado dentro del contenedor, en lugar de banda a sangre. */
+  inset?: boolean;
+}
+const {
+  inset = false,
+  intro = 'Toca un mes. Es la cubierta de teja solar del estudio de la vivienda energía cero, 5,04 kWp, calculada con datos reales de radiación para Cúcuta.',
+} = Astro.props;
+const maxKwh = Math.max(...anoSolar.map((m) => m.kwh));
+const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
+---
+
+<section class:list={['sun field-deep', { 'sun--inset container panel': inset }]} aria-labelledby="sun-title">
+  <div class="sun__inner wrap">
+    <div class="sun__head">
+      <h2 id="sun-title" class="head" data-reveal>El año solar de Cúcuta</h2>
+      <p data-reveal style="--i:1">{intro}</p>
+    </div>
+
+    <div class="sun__readout nums" aria-live="polite">
+      <p class="sun__month" data-out="mes">{anoSolar[inicial].mes}</p>
+      <p class="sun__big display"><span data-out="kwh">{anoSolar[inicial].kwh}</span> kWh</p>
+      <p class="sun__small"><span data-out="rad">{fmt(anoSolar[inicial].radiacion)}</span> kWh/m² al día de radiación</p>
+    </div>
+
+    <div class="months" role="group" aria-label="Meses del año" data-reveal style="--rise:0px">
+      {anoSolar.map((m, i) => (
+        <button
+          type="button"
+          class="month"
+          aria-pressed={i === inicial ? 'true' : 'false'}
+          data-mes={m.mes}
+          data-kwh={m.kwh}
+          data-rad={fmt(m.radiacion)}
+          style={`--h:${(m.kwh / maxKwh).toFixed(3)};--n:${i}`}
+          aria-label={`${m.mes}: ${m.kwh} kWh`}
+        >
+          <span class="month__bar" aria-hidden="true"></span>
+          <span class="month__label">{m.corto}</span>
+        </button>
+      ))}
+    </div>
+    <p class="sun__total small nums">Año completo: {anual.kwh.toLocaleString('es-CO')} kWh, con {fmt(anual.radiacion)} kWh/m² al día de media. Fuente: PVWatts (NREL), estudio de Geniez.</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.sun').forEach((sun) => {
+    const out = (k: string) => sun.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const months = sun.querySelectorAll<HTMLButtonElement>('.month');
+    months.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        months.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        out('mes').textContent = btn.dataset.mes!;
+        out('kwh').textContent = btn.dataset.kwh!;
+        out('rad').textContent = btn.dataset.rad!;
+      });
+    });
+  });
+</script>
+
+<style>
+  .sun--inset { overflow: hidden; }
+  .sun--inset .sun__inner { width: auto; margin: 0; padding-block: var(--flow); padding-inline: clamp(1.5rem, 4vw, 4rem); }
+  .sun__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; padding-block: var(--section); }
+  .sun__head { grid-column: 1 / 6; display: grid; gap: 1.5rem; align-content: start; }
+  .sun__head p { color: var(--deep-muted); max-width: 40ch; }
+  .sun__readout { grid-column: 7 / 13; align-self: end; }
+  .sun__month { font-size: var(--step-lead); font-weight: 500; }
+  .sun__big { color: var(--leaf); }
+  .sun__small { color: var(--deep-muted); margin-top: 0.75rem; }
+  .months { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(4px, 0.8vw, 12px); height: min(42svh, 360px); align-items: end; }
+  .month { height: 100%; display: grid; grid-template-rows: 1fr auto; gap: 0.6rem; color: var(--deep-muted); }
+  .month__bar { align-self: end; height: calc(var(--h) * 100%); background: color-mix(in srgb, var(--deep-ink) 22%, var(--deep)); transform-origin: bottom; transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+  .month__label { font-size: var(--step-small); text-align: left; }
+  .month[aria-pressed='true'] { color: var(--deep-ink); }
+  .month[aria-pressed='true'] .month__bar { background: var(--leaf); }
+  .month:active .month__bar { transform: scaleY(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .month:hover .month__bar { background: color-mix(in srgb, var(--leaf) 55%, var(--deep)); }
+    .month[aria-pressed='true']:hover .month__bar { background: var(--leaf); }
+  }
+  .sun__total { grid-column: 1 / -1; color: var(--deep-muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .months .month__bar { transform: scaleY(0); animation: grow 900ms var(--ease-out) forwards; animation-delay: calc(var(--n, 0) * 40ms); animation-play-state: paused; }
+    :global(.js) .months:global(.is-in) .month__bar { animation-play-state: running; }
+  }
+  @keyframes grow { to { transform: none; } }
+  @media (max-width: 47.99em) {
+    .sun__head, .sun__readout { grid-column: 1 / -1; }
+    .months { height: 46svh; gap: 4px; }
+    .month__label { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; }
+  }
+</style>

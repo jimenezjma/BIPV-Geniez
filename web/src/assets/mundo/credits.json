@@ -1,0 +1,74 @@
+[
+  {
+    "file": "src/assets/mundo/copenhagen-international-school-solar-facade.jpg",
+    "media": "image",
+    "ref": "commons:127156349",
+    "title": "Copenhagen International School (solar façade)",
+    "creator": "Marta Victoria",
+    "creatorUrl": null,
+    "date": "2022-06-12",
+    "license": "CC BY-SA 4.0",
+    "licenseCode": "by-sa",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:Copenhagen_International_School_(solar_fa%C3%A7ade).jpg",
+    "via": "Wikimedia Commons",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Copenhagen_International_School_%28solar_fa%C3%A7ade%29.jpg",
+    "width": 3068,
+    "height": 1945,
+    "bytes": 817131,
+    "credit": "\"Copenhagen International School (solar façade)\" by Marta Victoria, CC BY-SA 4.0, via Wikimedia Commons",
+    "notes": [
+      "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+    ],
+    "saved": "2026-10-18T02:20:23.022Z"
+  },
+  {
+    "file": "src/assets/mundo/solar-cells-mounted-on-the-glass-facade.jpg",
+    "media": "image",
+    "ref": "commons:175557010",
+    "title": "Solar cells mounted on the glass facade of Center for Photovoltaics and Renewable Energies (ZPV) in Berlin-Adlershof, 2025-09-25",
+    "creator": "Nylki",
+    "creatorUrl": null,
+    "date": "25 September 2025",
+    "license": "CC BY-SA 4.0",
+    "licenseCode": "by-sa",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:Solar_cells_mounted_on_the_glass_facade_of_Center_for_Photovoltaics_and_Renewable_Energies_(ZPV)_in_Berlin-Adlershof,_2025-09-25.jpeg",
+    "via": "Wikimedia Commons",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Solar_cells_mounted_on_the_glass_facade_of_Center_for_Photovoltaics_and_Renewable_Energies_%28ZPV%29_in_Berlin-Adlershof%2C_2025-09-25.jpeg/3840px-Solar_cells_mounted_on_the_glass_facade_of_Center_for_Photovoltaics_and_Renewable_Energies_%28ZPV%29_in_Berlin-Adlershof%2C_2025-09-25.jpeg",
+    "width": 3840,
+    "height": 2880,
+    "bytes": 1302536,
+    "credit": "\"Solar cells mounted on the glass facade of Center for Photovoltaics and Renewable Energie…\" by Nylki, CC BY-SA 4.0, via Wikimedia Commons",
+    "notes": [
+      "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+    ],
+    "saved": "2026-10-18T02:20:32.860Z"
+  },
+  {
+    "file": "src/assets/mundo/scem-photovoltaic-facade.jpg",
+    "media": "image",
+    "ref": "openverse:03dbf769-60ca-4e19-8b64-af2f8c447113",
+    "title": "SCEM photovoltaic facade",
+    "creator": "Manuel Schmalstieg",
+    "creatorUrl": "https://commons.wikimedia.org/wiki/User:1904.CC",
+    "date": null,
+    "license": "CC BY-SA 4.0",
+    "licenseCode": "by-sa",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/w/index.php?curid=129796463",
+    "via": "Wikimedia Commons",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/SCEM_photovoltaic_facade.jpg/3840px-SCEM_photovoltaic_facade.jpg",
+    "width": 3840,
+    "height": 2880,
+    "bytes": 2280591,
+    "credit": "\"SCEM photovoltaic facade\" by Manuel Schmalstieg, CC BY-SA 4.0, via Wikimedia Commons",
+    "notes": [
+      "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+    ],
+    "saved": "2026-10-18T02:20:34.411Z"
+  }
+]

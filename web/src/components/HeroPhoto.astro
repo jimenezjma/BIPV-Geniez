@@ -1,0 +1,140 @@
+---
+// Hero de la Home: arquitectura BIPV a pantalla completa, el titular arriba a la izquierda,
+// y abajo la referencia de la foto (con su crédito) y las superficies que trabajamos.
+import { Image } from 'astro:assets';
+import { referencias } from '../data/referencias';
+import { contacto } from '../data/contacto';
+import { soluciones } from '../data/soluciones';
+
+const accesos = soluciones.slice(0, 4);
+---
+
+<section class="hp" aria-labelledby="hp-title" data-hero>
+  <div class="hp__media">
+    {referencias.map((r, i) => (
+      <Image
+        class:list={['hp__img', { 'is-on': i === 0 }]}
+        src={r.img}
+        alt={r.alt}
+        widths={[960, 1440, 1920, 2560]}
+        sizes="100vw"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : 'auto'}
+        style={`object-position:${r.foco}`}
+        data-slide={i}
+      />
+    ))}
+    <div class="hp__scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="hp__content wrap">
+    <h1 id="hp-title" class="hp__title">Edificios que generan energía</h1>
+    <p class="hp__lead">
+      Diseñamos e integramos sistemas fotovoltaicos en fachadas, cubiertas y vidrio, del estudio de viabilidad a la obra terminada.
+    </p>
+    <div class="hp__actions">
+      <a class="button hp__button" href={contacto.whatsappHref}>Habla con Geniez</a>
+      <a class="hp__link" href="/soluciones">Ver soluciones</a>
+    </div>
+  </div>
+
+  <div class="hp__bar wrap">
+    <div class="hp__ref" aria-live="polite">
+      <button class="hp__arrow" type="button" data-prev aria-label="Referencia anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+      </button>
+      <button class="hp__arrow" type="button" data-next aria-label="Referencia siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+      </button>
+      {referencias.map((r, i) => (
+        <p class="hp__caption" data-caption={i} hidden={i !== 0}>
+          <span class="hp__obra">{r.solucion} · {r.obra}, {r.lugar}</span>
+          <span class="hp__credit">Referencia BIPV, no es obra de Geniez. Foto: <a href={r.fuente}>{r.credito}, {r.licencia}</a></span>
+        </p>
+      ))}
+    </div>
+    <nav class="hp__nav" aria-label="Superficies que generan">
+      {accesos.map((s) => <a href={`/soluciones#${s.id}`}>{s.corto}</a>)}
+    </nav>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hero]').forEach((hero) => {
+    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+    const captions = [...hero.querySelectorAll<HTMLElement>('[data-caption]')];
+    let i = 0;
+    let timer: number | undefined;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      captions.forEach((c, k) => (c.hidden = k !== i));
+    };
+    const play = () => {
+      if (reduce) return;
+      clearInterval(timer);
+      timer = window.setInterval(() => !document.hidden && show(i + 1), 7000);
+    };
+    hero.querySelector('[data-prev]')?.addEventListener('click', () => { show(i - 1); play(); });
+    hero.querySelector('[data-next]')?.addEventListener('click', () => { show(i + 1); play(); });
+    play();
+  });
+</script>
+
+<style>
+  .hp { --heading: #fff; position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; color: #fff; background: #14191a; overflow: hidden; }
+  .hp__media { position: absolute; inset: 0; }
+  .hp__media :global(.hp__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1400ms var(--ease-in-out); }
+  .hp__media :global(.hp__img.is-on) { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hp__media :global(.hp__img) { transform: scale(1.06); transition: opacity 1400ms var(--ease-in-out), transform 9000ms linear; }
+    .hp__media :global(.hp__img.is-on) { transform: scale(1); }
+  }
+  /* velo neutro solo bajo el texto: arriba a la izquierda y la franja inferior */
+  .hp__scrim { position: absolute; inset: 0; background:
+    linear-gradient(100deg, rgb(10 14 14 / 0.72) 0%, rgb(10 14 14 / 0.42) 42%, rgb(10 14 14 / 0) 72%), /* taste-skill-ignore: velo neutro sobre foto */
+    linear-gradient(0deg, rgb(10 14 14 / 0.55) 0%, rgb(10 14 14 / 0) 26%); } /* taste-skill-ignore */
+
+  .hp__content { position: relative; z-index: 1; align-self: start; padding-top: clamp(8rem, 18svh, 11rem); display: grid; gap: 1.75rem; justify-items: start; max-width: 60rem; }
+  .hp__title { font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5.75rem); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 1.02; max-width: 15ch; }
+  .hp__lead { font-size: var(--step-lead); line-height: 1.4; letter-spacing: -0.01em; font-weight: 400; max-width: 34ch; color: #fff; }
+  .hp__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 0.5rem; }
+  .hp__button { background: #fff; color: var(--ink); }
+  .hp__link { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; text-decoration-color: rgb(255 255 255 / 0.5); transition: text-decoration-color var(--t-hover) ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .hp__button:hover { background: var(--accent); color: var(--accent-ink); }
+    .hp__link:hover { text-decoration-color: #fff; }
+  }
+
+  .hp__bar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding-block: 1.5rem calc(1.75rem + var(--radius-panel)); }
+  .hp__ref { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0.5rem 0.6rem; max-width: 46rem; }
+  .hp__arrow { width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: rgb(255 255 255 / 0.14); transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+  .hp__arrow svg { width: 20px; height: 20px; }
+  .hp__arrow:active { transform: scale(0.94); }
+  @media (hover: hover) and (pointer: fine) { .hp__arrow:hover { background: rgb(255 255 255 / 0.28); } }
+  .hp__caption { display: grid; gap: 0.1rem; margin-left: 0.75rem; max-width: none; }
+  .hp__obra { font-weight: 500; }
+  .hp__credit { font-size: var(--step-small); color: rgb(255 255 255 / 0.8); }
+  .hp__credit a { color: inherit; text-underline-offset: 0.2em; }
+  .hp__nav { display: flex; gap: 1.75rem; font-weight: 500; }
+  .hp__nav a { color: #fff; text-decoration: none; padding-block: 0.4rem; text-underline-offset: 0.4em; text-decoration-thickness: 1px; }
+  @media (hover: hover) and (pointer: fine) { .hp__nav a:hover { text-decoration-line: underline; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hp__content > * { opacity: 0; transform: translateY(18px); animation: hp-rise 900ms var(--ease-out) forwards; }
+    :global(.js) .hp__content > :nth-child(2) { animation-delay: 120ms; }
+    :global(.js) .hp__content > :nth-child(3) { animation-delay: 220ms; }
+  }
+  @keyframes hp-rise { to { opacity: 1; transform: none; } }
+
+  @media (max-width: 63.99em) {
+    .hp__nav { display: none; }
+  }
+  @media (max-width: 47.99em) {
+    .hp__content { padding-top: 7.5rem; }
+    .hp__scrim { background: /* taste-skill-ignore: velo sobre foto */ linear-gradient(180deg, rgb(10 14 14 / 0.66) 0%, rgb(10 14 14 / 0.3) 55%, rgb(10 14 14 / 0.6) 100%); }
+    .hp__ref { grid-template-columns: auto auto 1fr; }
+    .hp__caption { grid-column: 1 / -1; margin-left: 0; }
+  }
+</style>

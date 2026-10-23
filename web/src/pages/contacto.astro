@@ -1,0 +1,206 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import { contacto } from '../data/contacto';
+import { Image } from 'astro:assets';
+import vista1 from '../assets/estudio/render/terraza-piscina.jpg';
+import victor from '../assets/equipo/victor.png';
+import eugenia from '../assets/equipo/eugenia.png';
+import hebert from '../assets/equipo/hebert.png';
+const equipo = [
+  { nombre: 'Víctor Raúl Muñoz Pérez', rol: 'Gerente general', img: victor },
+  { nombre: 'Eugenia Jiménez', rol: 'Arquitectura y diseño', img: eugenia },
+  { nombre: 'Hebert Muñoz', rol: 'Ingeniería y consultoría técnica', img: hebert },
+];
+
+const mapsQuery = encodeURIComponent('Calle 3 7E-90, Quinta Oriental, Cúcuta, Norte de Santander, Colombia');
+const mapsLink = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+const mapsEmbed = `https://www.google.com/maps?q=${mapsQuery}&output=embed`;
+const tipos = ['Vivienda', 'Edificio residencial', 'Comercial u oficinas', 'Industrial', 'Institucional', 'Otro'];
+---
+
+<Page title="Contacto" description="Habla con Geniez BIPV Energy: WhatsApp 318 333 7713, teléfono 607 570 4939, geniezsas@gmail.com. Calle 3 No. 7E-90, Quinta Oriental, Cúcuta." cta={false} invitation="Cuéntanos tu proyecto">
+  <PageHead
+    title="Contacto"
+    lead="La forma más rápida es WhatsApp. Cuéntanos qué vas a construir y dónde, y te decimos cómo empezar."
+    image={vista1}
+    alt="Render de la terraza con piscina de la vivienda energía cero, estudio de Geniez en Cúcuta"
+  />
+
+  <section class="channels wrap" aria-label="Canales de contacto">
+    <dl class="channels__list">
+      <div class="ch" data-reveal>
+        <dt class="small muted">WhatsApp</dt>
+        <dd><a class="ch__value" href={contacto.whatsappHref}>{contacto.whatsapp}</a></dd>
+      </div>
+      <div class="ch" data-reveal style="--i:1">
+        <dt class="small muted">Teléfono</dt>
+        <dd><a class="ch__value" href={contacto.telefonoHref}>{contacto.telefono}</a></dd>
+      </div>
+      <div class="ch" data-reveal style="--i:2">
+        <dt class="small muted">Correo</dt>
+        <dd><a class="ch__value ch__value--mail" href={`mailto:${contacto.email}`}>{contacto.email}</a></dd>
+      </div>
+      <div class="ch" data-reveal style="--i:3">
+        <dt class="small muted">Oficina</dt>
+        <dd class="ch__value ch__value--addr">{contacto.direccion}, {contacto.ciudad}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="people wrap" aria-labelledby="people-title">
+    <h2 id="people-title" class="mid" data-reveal>Quién te responde</h2>
+    <ul class="people__list">
+      {equipo.map((p, i) => (
+        <li class="person" data-reveal style={`--i:${i}`}>
+          <Image src={p.img} alt={`Retrato de ${p.nombre}`} widths={[240, 367]} sizes="(min-width: 48em) 14vw, 30vw" />
+          <p class="person__name">{p.nombre}</p>
+          <p class="person__role">{p.rol}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="write field-surface" aria-labelledby="write-title">
+    <div class="write__inner wrap">
+      <div class="write__head">
+        <h2 id="write-title" class="head" data-reveal>Escríbenos</h2>
+        <p data-reveal style="--i:1">Completa lo que sepas y envía. Se abrirá WhatsApp con tu mensaje listo; si lo prefieres, mándalo por correo.</p>
+      </div>
+      <form class="form" action="https://wa.me/573183337713" method="get" target="_blank" data-form>
+        <label class="field">
+          <span>Tu nombre</span>
+          <input name="nombre" autocomplete="name" data-part="Nombre" />
+        </label>
+        <label class="field">
+          <span>Ciudad del proyecto</span>
+          <input name="ciudad" autocomplete="address-level2" data-part="Ciudad" />
+        </label>
+        <label class="field">
+          <span>Tipo de proyecto</span>
+          <select name="tipo" data-part="Tipo de proyecto">
+            <option value="">Elige uno</option>
+            {tipos.map((t) => <option>{t}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span>¿En qué etapa está?</span>
+          <select name="etapa" data-part="Etapa">
+            <option value="">Elige una</option>
+            <option>Idea o anteproyecto</option>
+            <option>Diseño</option>
+            <option>En obra</option>
+            <option>Edificio existente</option>
+          </select>
+        </label>
+        <label class="field field--wide">
+          <span>Tu mensaje</span>
+          <textarea name="text" rows="5" required placeholder="Por ejemplo: una casa de dos plantas, queremos tejas solares y saber cuánto podría generar."></textarea>
+        </label>
+        <div class="form__actions field--wide">
+          <button class="button" type="submit">Enviar por WhatsApp</button>
+          <a class="link form__mail" href={`mailto:${contacto.email}`} data-mail>Enviar por correo</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="map" aria-labelledby="map-title">
+    <div class="map__inner wrap">
+      <div class="map__text">
+        <h2 id="map-title" class="mid">Cómo llegar</h2>
+        <p>{contacto.direccion}<br />{contacto.ciudad}</p>
+        <div class="map__actions">
+          <button class="button button--quiet" type="button" data-load-map>Ver el mapa aquí</button>
+          <a class="link" href={mapsLink}>Abrir en Google Maps</a>
+        </div>
+        <p class="small muted">El mapa se carga desde Google solo si lo pides.</p>
+      </div>
+      <div class="map__frame" data-map={mapsEmbed}>
+        <p class="map__placeholder display" aria-hidden="true">Cúcuta</p>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  // Junta los campos en un solo mensaje para WhatsApp y para el correo.
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  const mail = document.querySelector<HTMLAnchorElement>('[data-mail]');
+  const compose = () => {
+    if (!form) return '';
+    const parts = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-part]')]
+      .filter((el) => el.value.trim())
+      .map((el) => `${el.dataset.part}: ${el.value.trim()}`);
+    const msg = form.querySelector<HTMLTextAreaElement>('textarea')!.value.trim();
+    return ['Hola Geniez.', ...parts, msg].filter(Boolean).join('\n');
+  };
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    window.open(`https://wa.me/573183337713?text=${encodeURIComponent(compose())}`, '_blank', 'noopener');
+  });
+  mail?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const body = encodeURIComponent(compose());
+    location.href = `${mail.getAttribute('href')}?subject=${encodeURIComponent('Proyecto para Geniez')}&body=${body}`;
+  });
+
+  // El mapa solo se carga si el visitante lo pide.
+  const btn = document.querySelector<HTMLButtonElement>('[data-load-map]');
+  const frame = document.querySelector<HTMLElement>('[data-map]');
+  btn?.addEventListener('click', () => {
+    if (!frame) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = frame.dataset.map!;
+    iframe.title = 'Mapa de la oficina de Geniez en Cúcuta';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    frame.replaceChildren(iframe);
+    btn.hidden = true;
+  });
+</script>
+
+<style>
+  .channels { padding-block: var(--flow) var(--section); }
+  .channels__list { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem var(--gutter); }
+  .ch { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.4rem; }
+  .ch__value { font-size: var(--step-head); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 1.05; text-decoration: none; overflow-wrap: anywhere; transition: color var(--t-hover) ease; }
+  .ch__value--mail { font-size: var(--step-mid); letter-spacing: var(--display-tracking); display: block; }
+  .ch__value--addr { font-size: var(--step-lead); letter-spacing: -0.015em; line-height: 1.3; display: block; max-width: 26ch; }
+  a.ch__value:hover { color: var(--accent); }
+
+  .people { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2.5rem; padding-bottom: var(--section); align-items: start; }
+  .people h2 { grid-column: 1 / 5; }
+  .people__list { grid-column: 5 / 13; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+  .person img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 0.75rem; }
+  .person__name { font-weight: 500; }
+  .person__role { color: var(--muted); font-size: var(--step-small); }
+  .write__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; padding-block: var(--section); align-items: start; }
+  .write__head { grid-column: 1 / 5; display: grid; gap: 1.5rem; }
+  .write__head p { max-width: 32ch; }
+  .form { grid-column: 6 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gutter); }
+  .field { display: grid; gap: 0.5rem; font-weight: 500; }
+  .field--wide { grid-column: 1 / -1; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 3.25rem; padding: 0.8rem 1rem; background: var(--bg); border: 0; border-bottom: 2px solid var(--plate); border-radius: 0; font: inherit; font-weight: 400; color: var(--ink); transition: border-color var(--t-hover) ease; }
+  .field textarea { resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--accent); }
+  .field textarea::placeholder { color: var(--muted); }
+  .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .form__mail { font-weight: 500; }
+
+  .map__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2.5rem; padding-block: var(--section); align-items: stretch; }
+  .map__text { grid-column: 1 / 5; display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
+  .map__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .map__frame { grid-column: 6 / 13; min-height: 60svh; background: var(--deep); display: grid; place-items: end start; overflow: hidden; }
+  .map__frame :global(iframe) { width: 100%; height: 100%; min-height: 60svh; border: 0; }
+  .map__placeholder { color: var(--leaf); padding: 0 var(--margin) 0.1em; }
+
+  @media (max-width: 63.99em) {
+    .write__head, .form, .map__text, .map__frame, .people h2, .people__list { grid-column: 1 / -1; }
+  }
+  @media (max-width: 47.99em) {
+    .channels__list { grid-template-columns: 1fr; }
+    .form { grid-template-columns: 1fr; }
+  }
+</style>

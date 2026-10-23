@@ -1,0 +1,576 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { Image } from 'astro:assets';
+import { superficies, total, anoSolar, anual, fmt } from '../data/estudio';
+import { contacto } from '../data/contacto';
+
+import escalera from '../assets/estudio/render/interior-escalera.jpg';
+import cubierta from '../assets/estudio/render/aerea-cubierta.jpg';
+import barandillas from '../assets/estudio/render/aerea-fachada.jpg';
+import pergola from '../assets/estudio/render/terraza-piscina.jpg';
+import vista1 from '../assets/estudio/render/aerea-cubierta.jpg';
+import vista2 from '../assets/estudio/render/fachada-principal.jpg';
+import diagrama from '../assets/estudio/diagrama.jpg';
+import bimsolar from '../assets/estudio/bimsolar.jpg';
+
+const s = (nombre: string) => superficies.find((x) => x.nombre === nombre)!;
+
+// La historia fija del hero: el nombre se queda, las superficies del estudio pasan debajo.
+const marcos = [
+  { img: escalera, sup: s('Escalera'), alt: 'Render del estudio: volumen de vidrio de la escalera detrás de una celosía de bambú', campo: 'var(--bg)' },
+  { img: cubierta, sup: s('Cubierta terraza'), alt: 'Render del estudio: cubierta oscura de teja solar sobre la terraza', campo: 'var(--plate)' },
+  { img: barandillas, sup: s('Barandillas'), alt: 'Render del estudio: barandillas de vidrio alrededor de las terrazas verdes', campo: 'var(--surface)' },
+  { img: pergola, sup: s('Pérgola costado sur'), alt: 'Render del estudio: pérgola sobre el acceso, junto a la torre de celosía', campo: '#d5e2d8' },
+];
+
+const maxKwh = Math.max(...anoSolar.map((m) => m.kwh));
+const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
+---
+
+<Base
+  title="Identidad Geniez"
+  description="Sistema visual de Geniez BIPV Energy: logo, color, tipografía, imagen y voz. Documento de trabajo, fase 1."
+  noindex
+>
+  <header class="bar wrap">
+    <a class="bar__name" href="#top">Geniez, identidad visual</a>
+    <nav aria-label="Secciones">
+      <a class="link" href="#logo">Logo</a>
+      <a class="link" href="#color">Color</a>
+      <a class="link" href="#tipografia">Tipografía</a>
+      <a class="link" href="#imagen">Imagen</a>
+      <a class="link" href="#voz">Voz</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO: el nombre como monumento, fijo; las superficies del estudio pasan debajo -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__name" aria-hidden="true">
+        <Logo variant="logotipo" class="hero__wordmark" label="Geniez" />
+      </div>
+
+      <div class="hero__frames">
+        {marcos.map((m, i) => (
+          <div class="frame wrap" style={`--campo:${m.campo}`}>
+            {i === 0 && (
+              <div class="frame__intro">
+                <h1 id="hero-title" class="head">Edificios que generan</h1>
+                <p class="frame__sentence">
+                  Integramos energía solar en fachadas, cubiertas y vidrio: del estudio de viabilidad a la obra terminada, desde Cúcuta.
+                </p>
+                <a class="button" href={contacto.whatsappHref}>Escríbenos por WhatsApp</a>
+              </div>
+            )}
+            <figure class="frame__figure">
+              <Image src={m.img} alt={m.alt} widths={[420, 640, 900]} sizes="(min-width: 48em) 34vw, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+            </figure>
+            <p class="frame__data nums">
+              <span class="frame__surface">{m.sup.nombre}</span>
+              <span>{m.sup.tecnologia}</span>
+              <span>{fmt(m.sup.kwp)} kWp · {fmt(m.sup.mwh)} MWh al año</span>
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- SUMA -->
+    <section class="sum wrap">
+      <p class="sum__figure nums" data-reveal>{fmt(total.kwp)} kWp</p>
+      <p class="sum__text lead" data-reveal style="--i:1">
+        Cinco superficies de una sola casa en Cúcuta, sumadas: {fmt(total.mwhPvwatts, 1)} MWh al año según PVWatts y {fmt(total.mwhBimsolar, 1)} según el modelo BIMsolar. Es el estudio de la vivienda energía cero de Geniez.
+      </p>
+    </section>
+
+    <!-- INTRO: columna estrecha -->
+    <section class="intro wrap">
+      <div class="intro__col">
+        <p class="intro__first" data-reveal>
+          Geniez diseña el edificio y su energía al mismo tiempo. Esta página reúne el sistema visual con el que la web, y cada pieza de la marca, lo van a contar.
+        </p>
+        <p data-reveal style="--i:1">
+          El punto de partida es lo que ya es de Geniez: el logotipo con su «en» verde, los colores que salen de él y el estudio de la vivienda energía cero, con sus cinco superficies que generan.
+        </p>
+        <p data-reveal style="--i:2">
+          Todo lo que aparece en pantalla explica un edificio, un dato o una forma de trabajar. Los adornos que hoy repiten las webs de energía, como los degradados, los brillos o los paneles de cristal, se quedan fuera.
+        </p>
+        <p class="muted" data-reveal style="--i:3">Fase 1, octubre de 2026. Documento de trabajo para revisar con los socios de Geniez.</p>
+      </div>
+    </section>
+
+    <!-- LOGO: placa cuadrada + texto -->
+    <section id="logo" class="plate">
+      <div class="plate__square" data-variant="completo">
+        <div class="plate__art plate__art--completo"><Logo variant="completo" /></div>
+        <div class="plate__art plate__art--logotipo"><Logo variant="logotipo" label="Geniez" /></div>
+        <div class="plate__art plate__art--simbolo"><Logo variant="simbolo" label="Símbolo de Geniez" /></div>
+        <div class="plate__art plate__art--oscuro"><Logo variant="completo" /></div>
+      </div>
+      <div class="plate__text">
+        <div class="tabs" role="tablist" aria-label="Versiones del logo">
+          <button role="tab" aria-selected="true" data-tab="completo">Completo</button>
+          <button role="tab" aria-selected="false" data-tab="logotipo">Logotipo</button>
+          <button role="tab" aria-selected="false" data-tab="simbolo">Símbolo</button>
+          <button role="tab" aria-selected="false" data-tab="oscuro">Sobre oscuro</button>
+        </div>
+        <div>
+          <h2 class="plate__title">El logo se queda</h2>
+          <p class="plate__desc">
+            La serifa, la hoja que nace sobre la i y el «en» verde dentro del nombre: la energía integrada en la palabra, como en el edificio. Este trazado es provisional hasta recibir el vector original.
+          </p>
+        </div>
+        <div class="plate__actions">
+          <a class="cell cell--ink" href="/logo-geniez.svg" download>Logo en SVG</a>
+          <a class="cell" href="/simbolo-geniez.svg" download>Símbolo en SVG</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOR: proporciones reales en una sola banda -->
+    <section id="color" class="color wrap">
+      <div class="color__head">
+        <h2 class="head" data-reveal>Color que sale del logo</h2>
+        <p data-reveal style="--i:1">
+          El verde y el carbón están medidos sobre el logo. El fondo es mineral, frío como el concreto, no crema. El verde se reserva para la acción y para la energía; el campo oscuro, para los datos y el cierre.
+        </p>
+      </div>
+      <ol class="swatches" aria-label="Paleta en su proporción de uso">
+        <li class="sw sw--bg" data-reveal><span class="sw__name">Mineral</span><span class="nums">#EDEFEA · fondo</span></li>
+        <li class="sw sw--ink" data-reveal style="--i:1"><span class="sw__name">Carbón</span><span class="nums">#2A242A · texto</span></li>
+        <li class="sw sw--deep" data-reveal style="--i:2"><span class="sw__name">Bosque</span><span class="nums">#10241A · campo</span></li>
+        <li class="sw sw--accent" data-reveal style="--i:3"><span class="sw__name">Verde Geniez</span><span class="nums">#0B8349 · acción</span></li>
+      </ol>
+      <p class="color__note small muted">Anchos en proporción de uso: el fondo manda, el verde aparece poco y por eso se ve.</p>
+    </section>
+
+    <!-- TIPOGRAFÍA -->
+    <section id="tipografia" class="type wrap">
+      <h2 class="type__title" data-reveal>Una sola familia: Geist</h2>
+      <dl class="specimen">
+        <div class="specimen__row" data-reveal>
+          <dt class="small muted">Titular, 64 px, peso 300</dt>
+          <dd class="head">Edificios que generan</dd>
+        </div>
+        <div class="specimen__row" data-reveal>
+          <dt class="small muted">Entrada, 26 px</dt>
+          <dd class="lead">Cada superficie del edificio puede producir energía si se diseña para ello desde el principio.</dd>
+        </div>
+        <div class="specimen__row" data-reveal>
+          <dt class="small muted">Texto, 19 px, interlineado 1,5</dt>
+          <dd>
+            <p>
+              En Cúcuta, a 7,93° de latitud norte, el sol pasa casi vertical buena parte del año. Por eso la cubierta no es la única cara que cuenta: fachadas, barandillas y pérgolas también reciben radiación útil, y un estudio bien hecho las aprovecha.
+            </p>
+          </dd>
+        </div>
+        <div class="specimen__row" data-reveal>
+          <dt class="small muted">Nota, 14 px</dt>
+          <dd class="small">Estudio de la vivienda energía cero, Cúcuta. Datos de PVWatts (NREL) y BIMsolar.</dd>
+        </div>
+        <div class="specimen__row" data-reveal>
+          <dt class="small muted">Cifras tabulares</dt>
+          <dd class="lead nums">5,04 kWp · 6.656 kWh al año · 17,18 % de pérdidas</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- IMAGEN: dispersión con pausas -->
+    <section id="imagen" class="work wrap">
+      <h2 class="work__title" data-reveal>Imagen</h2>
+
+      <figure class="shot shot--a">
+        <figcaption class="shot__name small muted">Vista general del estudio</figcaption>
+        <div class="reveal-shutter" data-reveal><div class="shutter"><Image src={vista1} alt="Render de la vivienda energía cero: cubierta de teja solar, pérgola y terrazas verdes con barandillas de vidrio" widths={[640, 960, 1200]} sizes="(min-width: 48em) 50vw, 100vw" loading="eager" decoding="async" /></div></div>
+        <p class="shot__desc">Los renders de cada estudio son, por ahora, la fotografía de la marca.</p>
+      </figure>
+
+      <figure class="shot shot--b">
+        <figcaption class="shot__name small muted">Qué genera y dónde</figcaption>
+        <div class="reveal-shutter" data-reveal><div class="shutter"><Image src={diagrama} alt="Diagrama de Geniez: cubierta terraza con tejas solares, pérgola de vidrio fotovoltaico de color y paneles semiflexibles en fachada" widths={[480, 720, 1000]} sizes="(min-width: 48em) 33vw, 82vw" loading="eager" decoding="async" /></div></div>
+        <p class="shot__desc">Los diagramas propios explican la integración sin necesidad de texto.</p>
+      </figure>
+
+      <p class="work__remark">Fotos de obra cuando lleguen. Fotos de banco y paneles genéricos, nunca: no muestran nada de Geniez.</p>
+
+      <figure class="shot shot--c">
+        <figcaption class="shot__name small muted">Fachada principal</figcaption>
+        <div class="reveal-shutter" data-reveal><div class="shutter"><Image src={vista2} alt="Render de la fachada principal: torre de escalera en vidrio tras una celosía de bambú, palmera y acceso cubierto" widths={[720, 1100, 1600]} sizes="(min-width: 48em) 58vw, 100vw" loading="eager" decoding="async" /></div></div>
+        <p class="shot__desc">Encuadre amplio, esquinas rectas, sin filtros ni marcos.</p>
+      </figure>
+
+      <figure class="shot shot--d">
+        <figcaption class="shot__name small muted">Modelo energético</figcaption>
+        <div class="reveal-shutter" data-reveal><div class="shutter"><Image src={bimsolar} alt="Modelo BIMsolar de la vivienda: 22,2 kWp, 170,7 metros cuadrados de módulos y 23.928 kWh de generación" widths={[640, 960, 1400]} sizes="(min-width: 48em) 50vw, 100vw" loading="eager" decoding="async" /></div></div>
+        <p class="shot__desc">Las capturas de cálculo también son imagen: demuestran el método.</p>
+      </figure>
+    </section>
+
+    <!-- LA COSA VIVA: el año solar de Cúcuta -->
+    <section class="sun" aria-labelledby="sun-title">
+      <div class="sun__inner wrap">
+        <div class="sun__head">
+          <h2 id="sun-title" class="head" data-reveal>El año solar de Cúcuta</h2>
+          <p data-reveal style="--i:1">
+            Toca un mes. Es la cubierta de teja solar del estudio, 5,04 kWp, calculada con datos reales de radiación para Cúcuta. Este componente es el germen de la calculadora de la fase 2.
+          </p>
+        </div>
+
+        <div class="sun__readout nums" aria-live="polite">
+          <p class="sun__month" data-out="mes">{anoSolar[inicial].mes}</p>
+          <p class="sun__big"><span data-out="kwh">{anoSolar[inicial].kwh}</span> kWh</p>
+          <p class="sun__small"><span data-out="rad">{fmt(anoSolar[inicial].radiacion)}</span> kWh/m² al día de radiación</p>
+        </div>
+
+        <div class="months" role="group" aria-label="Meses del año" data-reveal style="--rise:0px">
+          {anoSolar.map((m, i) => (
+            <button
+              class="month"
+              aria-pressed={i === inicial ? 'true' : 'false'}
+              data-mes={m.mes}
+              data-kwh={m.kwh}
+              data-rad={fmt(m.radiacion)}
+              style={`--h:${(m.kwh / maxKwh).toFixed(3)};--n:${i}`}
+              aria-label={`${m.mes}: ${m.kwh} kWh`}
+            >
+              <span class="month__bar" aria-hidden="true"></span>
+              <span class="month__label">{m.corto}</span>
+            </button>
+          ))}
+        </div>
+        <p class="sun__total small nums">Año completo: {anual.kwh.toLocaleString('es-CO')} kWh, con {fmt(anual.radiacion)} kWh/m² al día de media. Fuente: PVWatts (NREL), estudio de Geniez.</p>
+      </div>
+    </section>
+
+    <!-- PROCESO: el informe -->
+    <section class="process">
+      <div class="process__inner wrap">
+        <div class="process__head">
+          <h2 class="head" data-reveal>Un solo proceso</h2>
+          <p data-reveal style="--i:1">
+            Los servicios de Geniez se contratan juntos o por separado, pero se presentan como lo que son: un recorrido desde la primera idea hasta un edificio que genera.
+          </p>
+        </div>
+        <div class="slip nums" data-reveal style="--i:2">
+          <h3 class="slip__group">Antes de diseñar</h3>
+          <p class="slip__row"><span>Viabilidad y costos</span><i aria-hidden="true"></i><span>Informe</span></p>
+          <p class="slip__row"><span>Dimensionamiento</span><i aria-hidden="true"></i><span>kWp y MWh/año</span></p>
+          <h3 class="slip__group">Mientras se diseña</h3>
+          <p class="slip__row"><span>Diseño integrado</span><i aria-hidden="true"></i><span>Modelo 3D</span></p>
+          <p class="slip__row"><span>Ingeniería</span><i aria-hidden="true"></i><span>Planos</span></p>
+          <h3 class="slip__group">En obra</h3>
+          <p class="slip__row"><span>Ejecución</span><i aria-hidden="true"></i><span>Sistema operando</span></p>
+          <p class="slip__end"><span>Un edificio que genera</span><span>desde el primer día</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOZ: preguntas grandes, respuestas al lado -->
+    <section id="voz" class="voice wrap">
+      <div class="qa">
+        <h2 class="qa__q qa__q--title">Cómo habla Geniez</h2>
+        <div></div>
+      </div>
+      <div class="qa" data-reveal>
+        <h3 class="qa__q">¿Adjetivos o números?</h3>
+        <p class="qa__a">Números. «5,04 kWp en la cubierta» convence más que «máxima eficiencia». Cada afirmación lleva su dato o se quita.</p>
+      </div>
+      <div class="qa" data-reveal>
+        <h3 class="qa__q">¿Tú o usted?</h3>
+        <p class="qa__a">Tú. Cercano y profesional, como una arquitecta que explica su proyecto a un cliente en la obra.</p>
+      </div>
+      <div class="qa" data-reveal>
+        <h3 class="qa__q">¿Qué palabras evitamos?</h3>
+        <p class="qa__a">«Soluciones innovadoras», «de vanguardia», «transformamos», «más que…» y las preguntas que nadie hizo. Suenan a cualquier empresa.</p>
+      </div>
+      <div class="qa" data-reveal>
+        <h3 class="qa__q">¿Qué palabras son nuestras?</h3>
+        <p class="qa__a">Superficie que genera, piel del edificio, estudio de viabilidad, kWp, MWh al año, envolvente. Palabras de arquitectura e ingeniería, dichas sin rodeos.</p>
+      </div>
+      <div class="qa" data-reveal>
+        <h3 class="qa__q">¿Y el titular de la marca?</h3>
+        <p class="qa__a">«Edificios que generan». Cabe en una línea, es verdad y dice lo que hace Geniez sin nombrar la tecnología.</p>
+      </div>
+    </section>
+
+    <!-- CTA: una palabra es el botón -->
+    <a class="cta" href={contacto.whatsappHref}>
+      <span class="cta__line">Te responde el equipo de Geniez por WhatsApp, al {contacto.whatsapp}.</span>
+      <svg class="cta__arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 34 34 14M17 14h17v17" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square" /></svg>
+      <span class="cta__word">Hablemos</span>
+    </a>
+  </main>
+
+  <!-- CIERRE: invitación sobre el nombre recortado -->
+  <footer class="foot">
+    <div class="foot__top wrap">
+      <div class="foot__invite">
+        <p class="foot__title">¿Tienes un proyecto?</p>
+        <a class="button foot__button" href={contacto.whatsappHref}>Escríbenos por WhatsApp</a>
+      </div>
+      <ul class="foot__links">
+        <li><a class="link" href={contacto.telefonoHref}>{contacto.telefono}</a></li>
+        <li><a class="link" href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
+        <li><a class="link" href={contacto.instagram}>Instagram</a></li>
+        <li><a class="link" href={contacto.linkedin}>LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="foot__legal wrap small">
+      <span>{contacto.razonSocial} · {contacto.direccion}, {contacto.ciudad}</span>
+      <span>Identidad visual, fase 1 · 2026</span>
+    </div>
+    <div class="foot__name" aria-hidden="true"><Logo variant="logotipo" label="Geniez" /></div>
+  </footer>
+</Base>
+
+<script>
+  // Versiones del logo
+  const square = document.querySelector<HTMLElement>('.plate__square');
+  document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((tab, _, all) => {
+    tab.addEventListener('click', () => {
+      all.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      if (square) square.dataset.variant = tab.dataset.tab;
+    });
+  });
+
+  // Año solar
+  const out = (k: string) => document.querySelector<HTMLElement>(`[data-out="${k}"]`);
+  document.querySelectorAll<HTMLButtonElement>('.month').forEach((btn, _, all) => {
+    btn.addEventListener('click', () => {
+      all.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      out('mes')!.textContent = btn.dataset.mes!;
+      out('kwh')!.textContent = btn.dataset.kwh!;
+      out('rad')!.textContent = btn.dataset.rad!;
+    });
+  });
+</script>
+
+<style>
+  /* barra */
+  .bar { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 1.25rem; font-size: var(--step-small); }
+  .bar__name { font-weight: 500; text-decoration: none; }
+  .bar nav { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: flex-end; }
+
+  /* HERO */
+  .hero { position: relative; }
+  .hero__name { position: sticky; top: 0; height: 100svh; z-index: 3; pointer-events: none; display: flex; align-items: flex-end; padding: 0 var(--margin); overflow: hidden; }
+  .hero__name :global(.logo) { width: 100%; transform: translateY(23%); }
+  .hero__frames { margin-top: -100svh; }
+  .frame { position: relative; min-height: 100svh; background: var(--campo); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: 5.5rem; }
+  .frame__figure { grid-column: 5 / 9; grid-row: 1; align-self: start; overflow: hidden; }
+  .frame__figure img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+  .frame__intro { position: relative; z-index: 4; grid-column: 1 / 5; grid-row: 1; align-self: start; padding-top: 1.5rem; display: grid; gap: 1.5rem; justify-items: start; padding-right: 1rem; }
+  .frame__intro h1 { max-width: 14ch; }
+  .frame__sentence { max-width: 34ch; }
+  .frame__data { position: relative; z-index: 4; grid-column: 10 / 13; grid-row: 1; align-self: start; padding-top: 1.5rem; display: grid; gap: 0.15rem; font-size: var(--step-body); }
+  .frame__surface { font-weight: 500; font-size: var(--step-lead); letter-spacing: -0.015em; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .frame__figure img { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    }
+  }
+  @keyframes drift { from { transform: scale(1.12) translateY(-3%); } to { transform: scale(1) translateY(3%); } }
+
+  /* SUMA */
+  .sum { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--section) calc(var(--section) / 2); align-items: end; }
+  .sum__figure { grid-column: 1 / 8; font-size: var(--step-display); font-weight: 500; letter-spacing: -0.055em; line-height: 0.85; color: var(--accent); }
+  .sum__text { grid-column: 8 / 13; max-width: 32ch; }
+
+  /* INTRO */
+  .intro { padding-block: calc(var(--section) / 2) var(--section); }
+  .intro__col { margin-left: 15vw; max-width: 340px; }
+  .intro__first { font-weight: 500; }
+
+  /* LOGO */
+  .plate { display: grid; grid-template-columns: 1fr 1fr; min-height: 88svh; background: var(--surface); }
+  .plate__square { position: relative; margin: 40px; aspect-ratio: 1; align-self: center; background: var(--bg); transition: background-color var(--t-ui) ease; }
+  .plate__square[data-variant='oscuro'] { background: var(--deep); }
+  .plate__art { position: absolute; inset: 0; display: grid; place-items: center; padding: 14%; opacity: 0; transition: opacity var(--t-ui) ease; }
+  .plate__art :global(.logo) { width: 100%; }
+  .plate__art--simbolo :global(.logo) { width: 46%; }
+  .plate__art--oscuro { --logo-ink: var(--deep-ink); --logo-green: var(--leaf); }
+  .plate__square[data-variant='completo'] .plate__art--completo,
+  .plate__square[data-variant='logotipo'] .plate__art--logotipo,
+  .plate__square[data-variant='simbolo'] .plate__art--simbolo,
+  .plate__square[data-variant='oscuro'] .plate__art--oscuro { opacity: 1; }
+  .plate__text { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: 40px 40px 40px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .tabs button { color: var(--muted); padding-block: 0.25rem; transition: color var(--t-hover) ease; }
+  .tabs button[aria-selected='true'] { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+  .plate__title { font-size: var(--step-mid); }
+  .plate__desc { margin-top: 3rem; max-width: 34ch; }
+  .plate__actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .cell { display: flex; align-items: center; padding-inline: 1.25rem; min-height: 72px; text-decoration: none; font-weight: 500; background: var(--plate); transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+  .cell--ink { background: var(--ink); color: var(--bg); }
+  .cell:active { transform: scale(0.98); }
+  @media (hover: hover) and (pointer: fine) {
+    .cell:hover { background: var(--accent); color: var(--accent-ink); }
+    .tabs button:hover { color: var(--ink); }
+  }
+
+  /* COLOR */
+  .color { padding-block: var(--section); }
+  .color__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: 3.5rem; }
+  .color__head h2 { grid-column: 1 / 7; }
+  .color__head p { grid-column: 8 / 13; }
+  .swatches { display: flex; height: min(62svh, 560px); }
+  .sw { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.2rem; padding: 1.25rem; min-width: 0; font-size: var(--step-small); }
+  .sw__name { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.015em; }
+  .sw--bg { flex: 52; background: var(--surface); color: var(--ink); }
+  .sw--ink { flex: 22; background: var(--ink); color: var(--bg); }
+  .sw--deep { flex: 16; background: var(--deep); color: var(--deep-ink); }
+  .sw--accent { flex: 10; background: var(--accent); color: var(--accent-ink); min-width: 9.5rem; }
+  .color__note { margin-top: 1rem; }
+
+  /* TIPOGRAFÍA */
+  .type { padding-block: calc(var(--section) / 2) calc(var(--section) / 2); }
+  .type__title { font-size: var(--step-mid); margin-bottom: 4rem; }
+  .specimen { display: grid; gap: 3rem; }
+  .specimen__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  .specimen__row dt { grid-column: 1 / 4; }
+  .specimen__row dd { grid-column: 4 / 13; max-width: 46rem; }
+  .specimen__row dd.head { letter-spacing: -0.035em; line-height: 1.02; font-weight: 500; }
+
+  /* IMAGEN */
+  .work { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: calc(var(--section) / 2) var(--section); row-gap: 0; align-items: start; }
+  .work__title { grid-column: 1 / -1; font-size: var(--step-mid); margin-bottom: 2.5rem; }
+  .shot { display: grid; gap: 0.6rem; align-content: start; }
+  .shot img { width: 100%; object-fit: cover; }
+  .shot--a { grid-column: 1 / 8; }
+  .shot--a img { aspect-ratio: 3 / 2; }
+  .shot--b { grid-column: 9 / 13; margin-top: 18vh; }
+  .shot--b img { aspect-ratio: auto; background: #fff; }
+  .shot--c { grid-column: 3 / 11; margin-block: 10vh 12vh; }
+  .shot--d { grid-column: 6 / 13; }
+  .shot--d img { aspect-ratio: 3 / 2; }
+  .shot--c img { aspect-ratio: 16 / 9; }
+  .shot__desc { max-width: 44ch; }
+  .work__remark { grid-column: 2 / 7; margin-top: 10vh; font-size: var(--step-lead); line-height: 1.3; letter-spacing: -0.015em; max-width: 22ch; }
+
+  /* AÑO SOLAR */
+  .sun { background: var(--deep); color: var(--deep-ink); }
+  .sun__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; padding-block: var(--section); }
+  .sun__head { grid-column: 1 / 6; display: grid; gap: 1.5rem; align-content: start; }
+  .sun__head p { color: var(--deep-muted); max-width: 40ch; }
+  .sun__readout { grid-column: 7 / 13; align-self: end; }
+  .sun__month { font-size: var(--step-lead); font-weight: 500; }
+  .sun__big { font-size: var(--step-display); font-weight: 500; letter-spacing: -0.055em; line-height: 0.9; color: var(--leaf); }
+  .sun__small { color: var(--deep-muted); margin-top: 0.75rem; }
+  .months { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(4px, 0.8vw, 12px); height: min(42svh, 360px); align-items: end; }
+  .month { height: 100%; display: grid; grid-template-rows: 1fr auto; gap: 0.6rem; color: var(--deep-muted); }
+  .month__bar { align-self: end; height: calc(var(--h) * 100%); background: color-mix(in srgb, var(--deep-ink) 22%, var(--deep)); transform-origin: bottom; transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+  .month__label { font-size: var(--step-small); text-align: left; }
+  .month[aria-pressed='true'] { color: var(--deep-ink); }
+  .month[aria-pressed='true'] .month__bar { background: var(--leaf); }
+  .month:active .month__bar { transform: scaleY(0.97); }
+  @media (hover: hover) and (pointer: fine) { .month:hover .month__bar { background: color-mix(in srgb, var(--leaf) 55%, var(--deep)); } .month[aria-pressed='true']:hover .month__bar { background: var(--leaf); } }
+  .sun__total { grid-column: 1 / -1; color: var(--deep-muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .months .month__bar { transform: scaleY(0); animation: grow 900ms var(--ease-out) forwards; animation-delay: calc(var(--n, 0) * 40ms); animation-play-state: paused; }
+    .js .months.is-in .month__bar { animation-play-state: running; }
+  }
+  @keyframes grow { to { transform: none; } }
+
+  /* PROCESO */
+  .process { background: var(--plate); }
+  .process__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--section); align-items: start; }
+  .process__head { grid-column: 1 / 6; display: grid; gap: 1.5rem; }
+  .process__head p { max-width: 30ch; }
+  .slip { grid-column: 7 / 13; width: 100%; max-width: 500px; background: var(--bg); padding: 2rem 2rem 3.25rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 96% 100%, 92% calc(100% - 14px), 88% 100%, 84% calc(100% - 14px), 80% 100%, 76% calc(100% - 14px), 72% 100%, 68% calc(100% - 14px), 64% 100%, 60% calc(100% - 14px), 56% 100%, 52% calc(100% - 14px), 48% 100%, 44% calc(100% - 14px), 40% 100%, 36% calc(100% - 14px), 32% 100%, 28% calc(100% - 14px), 24% 100%, 20% calc(100% - 14px), 16% 100%, 12% calc(100% - 14px), 8% 100%, 4% calc(100% - 14px), 0 100%); }
+  .slip__group { font-size: var(--step-body); font-weight: 600; letter-spacing: 0; margin-top: 1.75rem; margin-bottom: 0.5rem; }
+  .slip__group:first-child { margin-top: 0; }
+  .slip__row { display: flex; align-items: baseline; gap: 0.5rem; padding-block: 0.3rem; max-width: none; }
+  .slip__row span { white-space: nowrap; }
+  .slip__row span:last-child { text-align: right; }
+  .slip__row i { flex: 1; min-width: 1.5rem; height: 4px; align-self: center; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Ccircle cx='2' cy='2' r='2' fill='%2359535a'/%3E%3C/svg%3E") 0 50% / 8px 4px repeat-x; }
+  .slip__end { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 44px; margin: 1.75rem -2rem 0; padding-inline: 2rem; background: var(--ink); color: var(--bg); font-weight: 500; max-width: none; }
+
+  /* VOZ */
+  .voice { padding-block: var(--section); display: grid; row-gap: 80px; }
+  .qa { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  .qa__q { grid-column: 1 / 7; font-size: var(--step-mid); line-height: 1.1; letter-spacing: -0.03em; }
+  .qa__q--title { color: var(--muted); }
+  .qa__a { grid-column: 8 / 13; line-height: 1.55; max-width: 40ch; }
+
+  /* CTA */
+  .cta { position: relative; display: block; min-height: 60svh; background: var(--accent); color: var(--accent-ink); text-decoration: none; overflow: hidden; transition: background-color 0ms, color 0ms; }
+  .cta__line { position: absolute; top: var(--margin); left: var(--margin); font-size: var(--step-lead); max-width: 30ch; line-height: 1.3; letter-spacing: -0.015em; }
+  .cta__arrow { position: absolute; top: var(--margin); right: var(--margin); width: 48px; height: 48px; transition: transform var(--t-ui) var(--ease-out); }
+  .cta__word { position: absolute; left: calc(var(--margin) - 0.04em); bottom: 24px; font-size: clamp(5rem, 21.5vw, 27rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.75; white-space: nowrap; }
+  .cta:hover, .cta:focus-visible { background: var(--ink); color: var(--bg); }
+  .cta:hover .cta__arrow, .cta:focus-visible .cta__arrow { transform: translate(4px, -4px); }
+  .cta:focus-visible { outline-offset: -6px; outline-color: var(--accent); }
+
+  /* CIERRE */
+  .foot { position: relative; min-height: 88svh; background: var(--deep); color: var(--deep-ink); overflow: hidden; display: flex; flex-direction: column; --logo-ink: var(--deep-ink); --logo-green: var(--leaf); }
+  .foot__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: clamp(4rem, 9vw, 8rem); }
+  .foot__invite { grid-column: 1 / 8; display: grid; gap: 2rem; justify-items: start; }
+  .foot__title { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.04em; line-height: 1; max-width: 16ch; }
+  .foot__button { background: var(--leaf); color: var(--deep); }
+  @media (hover: hover) and (pointer: fine) { .foot__button:hover { background: var(--deep-ink); } }
+  .foot__links { grid-column: 10 / 13; display: grid; gap: 0.5rem; align-content: start; }
+  .foot__legal { margin-top: auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem; color: var(--deep-muted); position: relative; z-index: 1; }
+  .foot__name { width: 108vw; margin-left: -1vw; margin-bottom: -16vw; flex: none; }
+
+  /* TABLETA */
+  @media (max-width: 64em) {
+    .frame__figure { grid-column: 6 / 12; }
+    .frame__intro { grid-column: 1 / 6; }
+    .frame__data { grid-column: 1 / 6; grid-row: 2; padding-top: 2rem; }
+    .sum__figure, .sum__text { grid-column: 1 / -1; }
+    .sum__text { margin-top: 2rem; }
+  }
+
+  /* TELÉFONO: su propia composición */
+  @media (max-width: 47.99em) {
+    .bar nav { display: none; }
+
+    .frame { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 4.5rem; padding-bottom: 46vw; }
+    .frame__intro { padding-top: 0; }
+    .frame__intro h1 { max-width: none; }
+    .frame__figure { order: 2; }
+    .frame__data { order: 3; padding-top: 0; }
+    .intro__col { margin-left: 0; max-width: 78%; }
+    .plate { grid-template-columns: 1fr; }
+    .plate__square { margin: 16px; }
+    .plate__text { padding: 16px 16px 40px; gap: 2rem; }
+
+    .plate__desc { margin-top: 1rem; }
+    .plate__actions { grid-template-columns: 1fr; gap: 1px; }
+    .cell { min-height: 60px; }
+    .color__head h2, .color__head p { grid-column: 1 / -1; }
+    .color__head p { margin-top: 1.25rem; }
+    .swatches { flex-direction: column; height: 120svh; max-height: 900px; }
+    .sw--accent { min-width: 0; }
+    .specimen__row dt, .specimen__row dd { grid-column: 1 / -1; }
+    .specimen__row { display: flex; flex-direction: column-reverse; gap: 0.5rem; }
+
+    .shot--a, .shot--b, .shot--c, .shot--d { margin-block: 0 72px; }
+    .shot--d { grid-column: 3 / -1; }
+    .shot--a { grid-column: 1 / -1; }
+    .shot--b { grid-column: 4 / -1; margin-top: 0; }
+    .shot--c { grid-column: 1 / 11; }
+    .work__remark { grid-column: 1 / -1; margin: 0 0 72px; }
+    .sun__head, .sun__readout { grid-column: 1 / -1; }
+    .months { height: 46svh; gap: 4px; }
+    .month__label { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; }
+    .process__head, .slip { grid-column: 1 / -1; }
+    .slip { margin-top: 2.5rem; padding-inline: 1.25rem; max-width: none; }
+    .slip__end { margin-inline: -1.25rem; padding-inline: 1.25rem; }
+    .voice { row-gap: 56px; }
+    .qa__q, .qa__a { grid-column: 1 / -1; }
+
+    .qa__a { margin-top: 12px; }
+    .cta { min-height: 46svh; }
+    .cta__line { max-width: 20ch; }
+    .cta__arrow { width: 32px; height: 32px; }
+    .cta__word { font-size: 23vw; }
+    .foot__invite, .foot__links { grid-column: 1 / -1; }
+
+    .foot__button { width: 100%; }
+    .foot__links { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+    .foot__legal { padding-top: 3rem; }
+    .foot__name { width: 130vw; margin-bottom: -20vw; }
+  }
+</style>

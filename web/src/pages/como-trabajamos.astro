@@ -1,0 +1,136 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import ProcessSlip from '../components/ProcessSlip.astro';
+import { Image } from 'astro:assets';
+import bimsolar from '../assets/estudio/bimsolar.jpg';
+import calculo from '../assets/estudio/calculo.jpg';
+import trayectoria from '../assets/estudio/trayectoria-solar.jpg';
+import diagrama from '../assets/estudio/diagrama.jpg';
+
+const etapas = [
+  {
+    nombre: 'Viabilidad y estructura de costos',
+    hacemos: 'Antes de diseñar, comprobamos que el proyecto tiene sentido. Estudiamos la ubicación, las superficies disponibles y el consumo, y armamos un presupuesto completo: equipos, materiales, mano de obra calificada, diseños eléctricos, trámites legales y puesta en marcha.',
+    recibes: 'Un informe de viabilidad con costos claros desde el inicio.',
+  },
+  {
+    nombre: 'Dimensionamiento fotovoltaico',
+    hacemos: 'Analizamos la irradiación solar de la ubicación real y, con software especializado, calculamos la generación de cada superficie: orientación, inclinación, sombras y pérdidas. Así el sistema tiene el tamaño justo para aprovechar el sol desde el primer día.',
+    recibes: 'La potencia en kWp y la generación en MWh al año, mes a mes.',
+  },
+  {
+    nombre: 'Diseño arquitectónico integrado',
+    hacemos: 'Coordinamos con tu equipo técnico para llevar la energía a fachadas y cubiertas sin sacrificar el diseño original, ya sea integrando los módulos (BIPV) o añadiéndolos (BAPV). Estética, función y sostenibilidad en la misma decisión.',
+    recibes: 'El modelo 3D del edificio con cada superficie que genera.',
+  },
+  {
+    nombre: 'Ingeniería',
+    hacemos: 'Convertimos el diseño en un sistema que se puede construir: especificación de módulos, diseño eléctrico, estructura y coordinación con el resto de la obra.',
+    recibes: 'Planos, especificaciones y cantidades listos para obra.',
+  },
+  {
+    nombre: 'Ejecución y puesta en marcha',
+    hacemos: 'Acompañamos la instalación con mano de obra calificada, hacemos los trámites y dejamos el sistema funcionando y conectado.',
+    recibes: 'Un edificio que genera, operando.',
+  },
+];
+---
+
+<Page title="Cómo trabajamos" description="Viabilidad y costos, dimensionamiento fotovoltaico, diseño arquitectónico integrado, ingeniería y ejecución: el proceso completo de Geniez para que un edificio genere energía.">
+  <PageHead
+    title="Cómo trabajamos"
+    lead="Un solo recorrido desde la primera idea hasta el edificio funcionando. Cada etapa se puede contratar por separado; juntas, evitan improvisar."
+  />
+
+  <figure class="diagram wrap reveal-shutter" data-reveal>
+    <div class="shutter"><Image src={diagrama} alt="Diagrama de Geniez: cubierta terraza con tejas solares, pérgola de vidrio fotovoltaico de color y paneles semiflexibles en fachada" widths={[800, 1200, 1343]} sizes="(min-width: 64em) 70vw, 100vw" loading="eager" /></div>
+    <figcaption class="small muted">El resultado del recorrido, en el estudio de la vivienda energía cero: cada superficie con su tecnología.</figcaption>
+  </figure>
+
+  <section class="story wrap" aria-label="Etapas del proceso">
+    <div class="story__title">
+      <h2 class="mid">De la idea al edificio que genera</h2>
+      <p>Cinco etapas, en este orden. Lo que se decide en una abarata la siguiente.</p>
+    </div>
+    <ol class="story__list">
+      {etapas.map((e) => (
+        <li class="stage" data-reveal>
+          <h3 class="stage__name">{e.nombre}</h3>
+          <p>{e.hacemos}</p>
+          <p class="stage__get"><span class="stage__label">Recibes</span> {e.recibes}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="tools wrap" aria-labelledby="tools-title">
+    <div class="tools__head">
+      <h2 id="tools-title" class="mid" data-reveal>Con qué calculamos</h2>
+      <p data-reveal style="--i:1">
+        Modelamos el edificio en 3D, trazamos la trayectoria del sol sobre él y simulamos la generación con BIMsolar y PVWatts (NREL). Nuestra propia hoja de cálculo cruza cada superficie con su tecnología. Así se ve en el estudio de la vivienda energía cero.
+      </p>
+    </div>
+    <figure class="tools__a reveal-shutter" data-reveal>
+      <div class="shutter"><Image src={trayectoria} alt="Modelo de la vivienda energía cero con la trayectoria solar de Cúcuta dibujada sobre ella" widths={[800, 1280, 1600]} sizes="(min-width: 48em) 66vw, 100vw" /></div>
+      <figcaption class="small muted">La trayectoria solar sobre el modelo.</figcaption>
+    </figure>
+    <figure class="tools__b reveal-shutter" data-reveal style="--i:1">
+      <div class="shutter"><Image src={bimsolar} alt="Modelo BIMsolar con 22,2 kWp, 170,7 metros cuadrados de módulos y 23.928 kWh de generación" widths={[640, 960, 1400]} sizes="(min-width: 48em) 42vw, 100vw" /></div>
+      <figcaption class="small muted">El modelo energético en BIMsolar.</figcaption>
+    </figure>
+    <figure class="tools__c reveal-shutter" data-reveal style="--i:2">
+      <div class="shutter"><Image src={calculo} alt="Hoja de cálculo de generación por superficie y simulación PVWatts para Cúcuta" widths={[640, 960, 1600]} sizes="(min-width: 48em) 50vw, 100vw" /></div>
+      <figcaption class="small muted">El cálculo por superficie y la simulación mensual.</figcaption>
+    </figure>
+  </section>
+
+  <section class="start field-surface" aria-labelledby="start-title">
+    <div class="start__inner wrap">
+      <h2 id="start-title" class="head" data-reveal>Para empezar</h2>
+      <div class="start__text">
+        <p class="lead" data-reveal style="--i:1">Un primer estudio parte de tres cosas: dónde está el proyecto, qué se va a construir y cuánta energía consume o consumirá.</p>
+        <p data-reveal style="--i:2">Si ya tienes planos, un modelo o una factura de energía, mejor; si no, los construimos contigo. Escríbenos por WhatsApp o desde la página de <a class="link" href="/contacto">contacto</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <ProcessSlip title="Lo que recibes" text="El mismo recorrido en una hoja: cada etapa con lo que te entregamos al terminarla." />
+</Page>
+
+<style>
+  .diagram { display: grid; gap: 0.75rem; padding-bottom: var(--section); }
+  .diagram img { width: min(100%, 1100px); margin-inline: auto; background: #fff; }
+  .diagram figcaption { text-align: center; }
+  .story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: calc(var(--section) / 2) var(--section); align-items: start; }
+  .story__title { grid-column: 1 / 5; position: sticky; top: 14vh; display: grid; gap: 1rem; }
+  .story__title p { max-width: 28ch; }
+  .story__list { grid-column: 6 / 13; list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(4rem, 9vh, 7rem); counter-reset: etapa; }
+  .stage { display: grid; gap: 1rem; max-width: 40rem; }
+  .stage__name { font-size: var(--step-head); line-height: 1.02; letter-spacing: var(--display-tracking); }
+  .stage__get { font-weight: 500; }
+  .stage__label { color: var(--accent-press); margin-right: 0.35em; }
+
+  .tools { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; padding-bottom: var(--section); align-items: start; }
+  .tools__head { grid-column: 1 / 6; display: grid; gap: 1.5rem; }
+  .tools__head p { max-width: 40ch; }
+  .tools__a { grid-column: 7 / 13; }
+  .tools__b { grid-column: 1 / 6; }
+  .tools__c { grid-column: 7 / 13; margin-top: 8vh; }
+  .tools figure { display: grid; gap: 0.6rem; }
+  .tools img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #fff; }
+  .tools__c img { object-fit: contain; }
+
+  .start__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--section); align-items: start; }
+  .start__inner h2 { grid-column: 1 / 6; }
+  .start__text { grid-column: 7 / 13; display: grid; gap: 1.5rem; }
+  .start__text .lead { max-width: 30ch; }
+
+  @media (max-width: 63.99em) {
+    .story__title { position: static; grid-column: 1 / -1; margin-bottom: 3rem; }
+    .story__list { grid-column: 1 / -1; }
+    .tools__head, .tools__a, .tools__b, .tools__c { grid-column: 1 / -1; margin-top: 0; }
+    .start__inner h2, .start__text { grid-column: 1 / -1; }
+    .start__text { margin-top: 2rem; }
+  }
+</style>

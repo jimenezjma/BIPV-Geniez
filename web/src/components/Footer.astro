@@ -1,0 +1,56 @@
+---
+import Logo from './Logo.astro';
+import { contacto } from '../data/contacto';
+import { nav } from '../data/nav';
+
+interface Props {
+  invitation?: string;
+}
+const { invitation = '¿Tienes un proyecto?' } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="foot field-deep">
+  <div class="foot__top wrap">
+    <div class="foot__invite">
+      <p class="foot__title">{invitation}</p>
+      <a class="button foot__button" href={contacto.whatsappHref}>Escríbenos por WhatsApp</a>
+    </div>
+    <nav class="foot__nav" aria-label="Pie de página">
+      {nav.map((item) => <a class="link" href={item.href}>{item.label}</a>)}
+      <a class="link" href="/contacto">Contacto</a>
+    </nav>
+    <ul class="foot__links">
+      <li><a class="link" href={contacto.telefonoHref}>{contacto.telefono}</a></li>
+      <li><a class="link" href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
+      <li><a class="link" href={contacto.instagram}>Instagram</a></li>
+      <li><a class="link" href={contacto.linkedin}>LinkedIn</a></li>
+      <li><a class="link" href={contacto.youtube}>YouTube</a></li>
+    </ul>
+  </div>
+  <div class="foot__legal wrap small">
+    <span>{contacto.razonSocial} · {contacto.direccion}, {contacto.ciudad}</span>
+    <span>© {year} Geniez</span>
+  </div>
+  <div class="foot__name" aria-hidden="true"><Logo variant="logotipo" label="Geniez" /></div>
+</footer>
+
+<style>
+  .foot { position: relative; min-height: 88svh; overflow: hidden; display: flex; flex-direction: column; }
+  .foot__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2.5rem; padding-top: clamp(4rem, 9vw, 8rem); }
+  .foot__invite { grid-column: 1 / 7; display: grid; gap: 2rem; justify-items: start; align-content: start; }
+  .foot__title { font-size: var(--step-head); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 1; max-width: 16ch; }
+  .foot__button { background: var(--leaf); color: var(--deep); }
+  @media (hover: hover) and (pointer: fine) { .foot__button:hover { background: var(--deep-ink); } }
+  .foot__nav, .foot__links { display: grid; gap: 0.5rem; align-content: start; }
+  .foot__nav { grid-column: 8 / 10; }
+  .foot__links { grid-column: 10 / 13; }
+  .foot__legal { margin-top: auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 4rem; padding-bottom: 1.25rem; color: var(--deep-muted); position: relative; z-index: 1; }
+  .foot__name { width: 108vw; margin-left: -1vw; margin-bottom: -16vw; flex: none; }
+  @media (max-width: 47.99em) {
+    .foot__invite, .foot__nav, .foot__links { grid-column: 1 / -1; }
+    .foot__button { width: 100%; }
+    .foot__nav, .foot__links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+    .foot__name { width: 130vw; margin-bottom: -20vw; }
+  }
+</style>
