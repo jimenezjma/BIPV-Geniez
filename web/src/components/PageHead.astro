@@ -3,18 +3,21 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
+import Jardin from './Jardin.astro';
+
 interface Props {
+  motivo?: 'mariposa' | 'hoja' | 'colibri' | 'guayacan' | 'pergola' | 'turpial';
   title: string;
   lead: string;
   image?: ImageMetadata;
   alt?: string;
   caption?: string;
 }
-const { title, lead, image, alt = '', caption } = Astro.props;
+const { motivo, title, lead, image, alt = '', caption } = Astro.props;
 ---
 
 <section class="ph wrap">
-  <h1 class="ph__title display" data-reveal>{title}</h1>
+  <h1 class="ph__title display" data-reveal>{title}{motivo && <Jardin motivo={motivo} eager />}</h1>
   <p class="ph__lead lead" data-reveal style="--i:1">{lead}</p>
   <slot />
 </section>
@@ -28,13 +31,19 @@ const { title, lead, image, alt = '', caption } = Astro.props;
 )}
 
 <style>
-  .ph { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; padding-top: clamp(4rem, 10vw, 9rem); padding-bottom: clamp(3rem, 6vw, 5rem); align-items: end; }
-  .ph__title { grid-column: 1 / 9; }
+  .ph { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; padding-top: clamp(4rem, 7.8vw, 8rem); padding-bottom: clamp(3rem, 6vw, 5rem); align-items: end; }
+  .ph__title { position: relative; width: fit-content; max-width: 100%; grid-column: 1 / 9; font-size: min(7.12vw, 6.55rem); letter-spacing: -.045em; }
+  .ph__title :global(.jardin) { position: absolute; left: calc(100% + .15em); bottom: 18%; width: 1.24em; }
+  .ph__title :global(.guayacan) { width: 1.5em; }
+  .ph__title :global(.pergola) { bottom: 4%; }
+  .ph__title :global(.mariposa) { bottom: 47%; width: .96em; }
   .ph__lead { grid-column: 9 / 13; max-width: 30ch; }
   .ph__figure img { width: 100%; height: min(72svh, 50vw); object-fit: cover; border-radius: var(--radius-panel); }
   .ph__figure .shutter { border-radius: var(--radius-panel); overflow: hidden; }
   .ph__caption { padding-top: 0.75rem; }
   @media (max-width: 63.99em) {
+    .ph__title { font-size: min(11.4vw, 5.25rem); }
+    .ph__lead { max-width: 43ch; }
     .ph__title, .ph__lead { grid-column: 1 / -1; }
   }
   @media (max-width: 47.99em) {

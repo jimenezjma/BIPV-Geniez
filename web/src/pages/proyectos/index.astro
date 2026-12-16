@@ -8,9 +8,9 @@ import diagrama from '../../assets/estudio/diagrama.jpg';
 import bimsolar from '../../assets/estudio/bimsolar.jpg';
 
 const tira = [
-  { src: aerea, alt: 'Render aéreo de la vivienda energía cero con la cubierta solar sobre la terraza', pie: 'Vista aérea' },
-  { src: diagrama, alt: 'Diagrama de las superficies que generan en la vivienda energía cero', pie: 'Dónde genera' },
-  { src: bimsolar, alt: 'Modelo BIMsolar de la vivienda energía cero con su cálculo de generación', pie: 'Modelo energético' },
+  { imagen:'aerea-cubierta', src: aerea, alt: 'Render aéreo de la vivienda energía cero con la cubierta solar sobre la terraza', pie: 'Vista aérea' },
+  { imagen:'diagrama', src: diagrama, alt: 'Diagrama de las superficies que generan en la vivienda energía cero', pie: 'Dónde genera' },
+  { imagen:'bimsolar', src: bimsolar, alt: 'Modelo BIMsolar de la vivienda energía cero con su cálculo de generación', pie: 'Modelo energético' },
 ];
 
 const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
@@ -19,8 +19,9 @@ const n = (v: number, d = 1) => v.toLocaleString('es-CO', { minimumFractionDigit
 
 <Page title="Proyectos" description="Proyectos y estudios de Geniez BIPV Energy, con sus datos: superficie, potencia, generación anual y la tecnología de cada superficie.">
   <PageHead
+
     title="Proyectos"
-    lead="Cada proyecto se presenta con sus datos: dónde está, qué genera y qué hizo Geniez en él. Los estudios se rotulan como estudios."
+    lead="Explora cómo se integran las superficies solares de una vivienda en Cúcuta y cuánta energía podría generar cada una."
   />
 
   <section class="list" aria-label="Proyectos y estudios">
@@ -30,12 +31,12 @@ const n = (v: number, d = 1) => v.toLocaleString('es-CO', { minimumFractionDigit
           <div class="shutter"><Image src={p.data.portada} alt="" widths={[800, 1280, 1800]} sizes="(min-width: 64em) 62vw, 100vw" loading={i === 0 ? 'eager' : 'lazy'} /></div>
         </a>
         <div class="item__text">
-          <h2 class="mid"><a class="item__link" href={`/proyectos/${p.id}`}>{p.data.titulo}</a></h2>
+          <h2 class="head"><a class="item__link" href={`/proyectos/${p.id}`}>{p.data.titulo}</a></h2>
           <p class="item__meta small">{p.data.estado} · {p.data.ubicacion}</p>
           <p>{p.data.resumen}</p>
           <dl class="item__figures nums">
             <div><dt>{n(p.data.potencia_kwp, 2)} kWp</dt><dd>potencia</dd></div>
-            <div><dt>{n(p.data.generacion_mwh)} MWh</dt><dd>al año</dd></div>
+            <div><dt>{n(p.data.generacion_mwh)} MWh</dt><dd>{p.data.estado === 'Estudio' ? 'estimados al año' : 'al año'}</dd></div>
             {p.data.superficie_m2 && <div><dt>{n(p.data.superficie_m2)} m²</dt><dd>de módulos</dd></div>}
           </dl>
           <a class="button" href={`/proyectos/${p.id}`}>Ver el {p.data.estado === 'Estudio' ? 'estudio' : 'proyecto'}</a>
@@ -46,7 +47,7 @@ const n = (v: number, d = 1) => v.toLocaleString('es-CO', { minimumFractionDigit
 
   <section class="strip wrap" aria-label="Imágenes del estudio de la vivienda energía cero">
     {tira.map((t, i) => (
-      <a class="strip__item" href="/proyectos/vivienda-energia-cero-cucuta" data-reveal style={`--i:${i}`}>
+      <a class="strip__item" href={`/proyectos/vivienda-energia-cero-cucuta?imagen=${t.imagen}#galeria`} data-reveal style={`--i:${i}`}>
         <span class="reveal-shutter strip__img" data-reveal style={`--i:${i}`}><span class="shutter"><Image src={t.src} alt={t.alt} widths={[480, 720, 960]} sizes="(min-width: 48em) 33vw, 100vw" /></span></span>
         <span class="strip__pie">{t.pie}</span>
       </a>
@@ -85,6 +86,7 @@ const n = (v: number, d = 1) => v.toLocaleString('es-CO', { minimumFractionDigit
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); padding-bottom: var(--section); margin-top: calc(var(--section) * -0.5); }
   .strip__item { display: grid; gap: 0.6rem; text-decoration: none; }
   .strip__img, .strip__img .shutter { display: block; }
+  .strip__item:not(:first-child) img { object-fit:contain; }
   .strip__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; transition: transform 900ms var(--ease-soft); }
   .strip__pie { font-weight: 500; }
   @media (hover: hover) and (pointer: fine) { .strip__item:hover img { transform: scale(1.02); } .strip__item:hover .strip__pie { color: var(--accent); } }

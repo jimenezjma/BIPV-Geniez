@@ -14,8 +14,9 @@ const fecha = (d: Date) => d.toLocaleDateString('es-CO', { day: 'numeric', month
 
 <Page title="Conocimiento" description="Guías y artículos de Geniez sobre fotovoltaica integrada a la arquitectura: qué es BIPV, diferencias con BAPV, diseño con el sol y arquitectura solar.">
   <PageHead
+
     title="Conocimiento"
-    lead="La fotovoltaica integrada todavía es nueva para muchos. Aquí la explicamos sin jerga: qué es, dónde se usa y cuándo conviene decidirla."
+    lead="Guías para entender cómo una teja, una fachada o un vidrio pueden producir electricidad y qué conviene decidir antes de construir."
   />
 
   <section class="guide field-deep" aria-labelledby="guide-title">
@@ -36,7 +37,7 @@ const fecha = (d: Date) => d.toLocaleDateString('es-CO', { day: 'numeric', month
       {resto.map((a, i) => (
         <li data-reveal style={`--i:${i}`}>
           <a class="row" href={`/conocimiento/${a.id}`}>
-            <span class="row__img reveal-shutter" data-reveal><span class="shutter"><Image src={a.data.portada} alt="" widths={[360, 560]} sizes="(min-width: 64em) 22vw, 100vw" /></span></span>
+            <span class="row__img reveal-shutter" data-reveal><span class="shutter"><Image src={a.data.portada} alt="" widths={[360, 640, 1080]} sizes="(min-width: 64em) 46vw, 100vw" /></span></span>
             <span class="row__name">{a.data.titular}</span>
             <span class="row__summary">{a.data.resumen} <span class="row__date">{fecha(a.data.fecha)}</span></span>
           </a>
@@ -48,12 +49,12 @@ const fecha = (d: Date) => d.toLocaleDateString('es-CO', { day: 'numeric', month
 
 <style>
   .guide__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2.5rem; padding-block: var(--section); text-decoration: none; align-items: end; }
-  .guide__title { grid-column: 1 / -1; color: var(--leaf); transition: color var(--t-hover) ease; }
+  .guide__title { grid-column: 1 / -1; color: var(--solar); transition: color var(--t-hover) ease; }
   .guide__img { grid-column: 1 / 8; display: block; }
   .guide__img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #fff; }
   .guide__text { grid-column: 8 / 13; display: grid; gap: 1.25rem; justify-items: start; }
   .guide__meta { color: var(--deep-muted); }
-  .guide__button { background: var(--leaf); color: var(--deep); }
+  .guide__button { background: var(--solar); color: var(--deep); }
   @media (hover: hover) and (pointer: fine) { .guide__inner:hover .guide__title { color: var(--deep-ink); } .guide__inner:hover .guide__button { background: var(--deep-ink); } }
 
   .list { padding-block: var(--section); }
@@ -71,5 +72,13 @@ const fecha = (d: Date) => d.toLocaleDateString('es-CO', { day: 'numeric', month
     .guide__title, .guide__img, .guide__text { grid-column: 1 / -1; }
     .row__img, .row__name, .row__summary { grid-column: 1 / -1; }
     .row__img { margin-bottom: 0.75rem; }
+  }
+  @media (min-width:64em) {
+    .list__items { grid-template-columns:1.35fr 1fr; gap:2rem 5%; }
+    .list__items li:first-child { grid-row:span 2; }
+    .list__items .row { display:flex; flex-direction:column; align-items:stretch; gap:1rem; padding:0; }
+    .list__items .row__img img { aspect-ratio: 16/7; object-fit:cover; }
+    .list__items li:first-child img { aspect-ratio:5/4; }
+    .list__items li:first-child .row__name { font-size:var(--step-head); }
   }
 </style>

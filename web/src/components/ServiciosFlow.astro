@@ -1,119 +1,52 @@
 ---
-// Quiénes somos y qué hacemos, justo después del hero. Los cuatro servicios
-// se dibujan como líneas que convergen en una sola: un único proyecto.
 import { servicios } from '../data/servicios';
-import { Image } from 'astro:assets';
-import viabilidad from '../assets/iconos/viabilidad.png';
-import dimensionamiento from '../assets/iconos/dimensionamiento.png';
-import diseno from '../assets/iconos/diseno.png';
-import ejecucion from '../assets/iconos/ejecucion.png';
-
-const iconos = { viabilidad, dimensionamiento, diseno, ejecucion };
-
-const tintes = ['var(--tint-1)', 'var(--tint-2)', 'var(--tint-3)', 'var(--tint-slate)'];
-// x de inicio de cada línea (centro de cada tarjeta) en un lienzo de 1000 de ancho
-const xs = [125, 375, 625, 875];
+import Jardin from './Jardin.astro';
 ---
 
-<section class="sv" aria-labelledby="sv-title">
-  <div class="sv__intro container">
-    <h2 id="sv-title" class="sv__title" data-reveal>Integramos la energía solar en la arquitectura</h2>
-    <div class="sv__about">
-      <p class="lead" data-reveal style="--i:1">
-        Geniez es una empresa de Cúcuta que une arquitectura e ingeniería. Convertimos fachadas, cubiertas, vidrios y pérgolas en superficies que generan electricidad.
-      </p>
-      <p data-reveal style="--i:2">
-        Acompañamos el proyecto completo, del primer número a la obra terminada, en Colombia y fuera del país. <a class="link" href="/geniez">Conoce al equipo</a>.
-      </p>
+<section class="sv field-surface" aria-labelledby="sv-title">
+  <div class="container">
+    <div class="intro">
+      <h2 id="sv-title" class="head" data-reveal>Del plano<br/>a la <em>obra</em></h2>
+      <p data-reveal>En Geniez reunimos arquitectura e ingeniería. Trabajamos en Colombia y fuera del país, en una etapa puntual o en el proyecto completo. <a class="link" href="/geniez">Conoce al equipo</a>.</p>
+      <Jardin motivo="pergola" />
+    </div>
+    <div class="steps">
+      {servicios.map((s, i) => (
+        <details open={i === 0} data-reveal>
+          <summary><span class="eyebrow">0{i+1}</span>{s.nombre}</summary>
+          <div class="step">
+            <p>{s.texto}</p>
+            <p><strong>Recibes</strong> {s.recibes.charAt(0).toLowerCase() + s.recibes.slice(1)}.</p>
+          </div>
+        </details>
+      ))}
+      <a class="link" href="/como-trabajamos">Cómo trabajamos <span aria-hidden="true">→</span></a>
     </div>
   </div>
-
-  <ol class="sv__cards container" aria-label="Servicios de Geniez">
-    {servicios.map((s, i) => (
-      <li class="card panel" style={`--tint:${tintes[i]};--i:${i}`} data-reveal>
-        <div class="card__head">
-          <Image class="card__icon" src={iconos[s.id]} alt="" width={96} height={96} widths={[96, 192]} sizes="96px" />
-          <h3 class="card__name">{s.nombre}</h3>
-        </div>
-        <p class="card__text">{s.texto}</p>
-        <p class="card__get"><span>Recibes</span>{s.recibes}</p>
-      </li>
-    ))}
-  </ol>
-
-  <div class="sv__flow container" aria-hidden="true">
-    <svg class="flow" viewBox="0 0 1000 260" preserveAspectRatio="none" data-flow>
-      {xs.map((x) => (
-        <path d={`M${x} 0 C${x} 120, 500 90, 500 200`} pathLength="1" />
-      ))}
-      <path d="M500 200 L500 260" pathLength="1" />
-    </svg>
-  </div>
-  <p class="sv__join container" data-reveal>
-    Cuatro servicios, un solo proyecto. <a class="link" href="/como-trabajamos">Cómo trabajamos</a>
-  </p>
 </section>
 
-<script>
-  // Las líneas se dibujan al ritmo del scroll. Sin JavaScript (o con movimiento reducido) se ven completas.
-  const svg = document.querySelector<SVGSVGElement>('[data-flow]');
-  if (svg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    svg.classList.add('is-live');
-    const paths = [...svg.querySelectorAll<SVGPathElement>('path')];
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = svg.getBoundingClientRect();
-      const start = innerHeight * 0.95;
-      const end = innerHeight * 0.45;
-      const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height * 0.5)));
-      paths.forEach((path, i) => {
-        const last = i === paths.length - 1;
-        const local = last ? Math.max(0, (p - 0.75) / 0.25) : Math.min(1, p / 0.8);
-        path.style.strokeDashoffset = String(1 - local);
-      });
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
-  }
-</script>
-
 <style>
-  .sv { position: relative; z-index: 2; margin-top: calc(var(--radius-panel) * -1); padding-top: var(--flow); background: var(--bg); border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
-  .sv__intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2rem; align-items: end; }
-  .sv__title { grid-column: 1 / 8; font-size: var(--step-head); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 1.04; max-width: 16ch; }
-  .sv__about { grid-column: 8 / 13; display: grid; gap: 1rem; }
-
-  .sv__cards { list-style: none; padding: 0; margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 1.2vw, 1.25rem); }
-  .card { background: var(--tint); padding: clamp(1.5rem, 2.2vw, 2.25rem); display: flex; flex-direction: column; gap: 1rem; min-height: 22rem; transition: transform var(--t-ui) var(--ease-out); }
-  .card { container-type: inline-size; }
-  /* ícono y título escalan con la tarjeta, así la palabra más larga (Dimensionamiento) siempre cabe */
-  .card__head { display: grid; grid-template-columns: min(6.5rem, 31cqi) 1fr; align-items: center; gap: min(0.9rem, 4cqi); margin-bottom: 0.25rem; }
-  .card__head .card__name { font-size: min(var(--step-lead), 8.6cqi); line-height: 1.12; }
-  .card :global(.card__icon) { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; transition: transform var(--t-ui) var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .card:hover :global(.card__icon) { transform: translateY(-2px) rotate(-3deg); } }
-  .card__name { font-size: var(--step-lead); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; max-width: 14ch; }
-  .card__text { font-size: var(--step-small); line-height: 1.55; color: var(--ink); }
-  .card__get { margin-top: auto; display: grid; gap: 0.2rem; font-weight: 500; color: var(--forest); line-height: 1.35; }
-  .card__get span { font-size: var(--step-small); font-weight: 400; color: var(--muted); }
-  @media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-4px); } }
-
-  .sv__flow { height: clamp(140px, 16vw, 230px); }
-  .flow { width: 100%; height: 100%; overflow: visible; }
-  .flow path { fill: none; stroke: var(--forest); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-  .flow.is-live path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .sv__join { text-align: center; padding-top: 1rem; font-size: var(--step-lead); letter-spacing: -0.015em; color: var(--forest); max-width: none; }
-  .sv__join .link { font-size: var(--step-body); margin-left: 0.5rem; }
-
-  @media (max-width: 63.99em) {
-    .sv__title, .sv__about { grid-column: 1 / -1; }
-    .sv__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .card { min-height: 0; }
-    .sv__flow { display: none; }
-    .sv__join { padding-top: 2.5rem; text-align: left; }
-  }
-  @media (max-width: 47.99em) {
-    .sv__cards { grid-template-columns: 1fr; }
-    .sv__join .link { display: block; margin: 0.5rem 0 0; }
+  .container { padding-block: var(--flow); display: grid; grid-template-columns: 4fr 6fr; gap: 8%; }
+  .intro p { margin-top: 1.5rem; max-width: 35ch; }
+  .intro :global(.jardin) { width: min(75%, 19rem); margin: 1.8rem 0 0 3%; }
+  h2 { font-size: clamp(3.25rem, 6.2vw, 6rem); letter-spacing: -.04em; line-height: .97; }
+  summary { cursor: pointer; display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; list-style: none; padding: 1.5rem 0; font: 380 var(--step-mid)/1.08 var(--font-display); color: var(--forest); letter-spacing: -.025em; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font: 300 1.5rem var(--font); margin-left: .6rem; }
+  details[open] summary::after { content: '−'; }
+  summary:hover, details[open] summary { color: var(--accent); }
+  details { border-top:1px solid var(--rule); }
+  details:last-of-type { border-bottom:1px solid var(--rule); }
+  .step { margin: 0 0 2rem 2.5rem; max-width:47ch; }
+  .step p + p { color: var(--forest); }
+  .link[href="/como-trabajamos"] { display:inline-block; margin-top: 2.5rem; }
+  @media (max-width: 56.24em) {
+    .container { grid-template-columns: 1fr; gap: 2rem; }
+    .intro { position: relative; }
+    h2 { font-size: min(12vw, 3.25rem); }
+    .intro :global(.jardin) { position: absolute; right: 0; top: -1rem; margin: 0; width: min(31%, 8.5rem); }
+    .intro p { max-width: 48ch; }
+    summary { grid-template-columns: 2.5rem 1fr auto; font-size: clamp(1.35rem, 5.6vw, 1.85rem); }
+    .step { margin-inline: 1rem; }
   }
 </style>

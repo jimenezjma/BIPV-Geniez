@@ -30,7 +30,7 @@ const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
 
 <Base
   title="Identidad Geniez"
-  description="Sistema visual de Geniez BIPV Energy: logo, color, tipografía, imagen y voz. Documento de trabajo, fase 1."
+  description="Sistema visual de Geniez BIPV Energy: logo, color, tipografía, imagen y voz. Sistema editorial."
   noindex
 >
   <header class="bar wrap">
@@ -56,7 +56,7 @@ const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
           <div class="frame wrap" style={`--campo:${m.campo}`}>
             {i === 0 && (
               <div class="frame__intro">
-                <h1 id="hero-title" class="head">Edificios que generan</h1>
+                <h1 id="hero-title" class="head">Arquitectura que genera <em>energía.</em></h1>
                 <p class="frame__sentence">
                   Integramos energía solar en fachadas, cubiertas y vidrio: del estudio de viabilidad a la obra terminada, desde Cúcuta.
                 </p>
@@ -94,9 +94,9 @@ const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
           El punto de partida es lo que ya es de Geniez: el logotipo con su «en» verde, los colores que salen de él y el estudio de la vivienda energía cero, con sus cinco superficies que generan.
         </p>
         <p data-reveal style="--i:2">
-          Todo lo que aparece en pantalla explica un edificio, un dato o una forma de trabajar. Los adornos que hoy repiten las webs de energía, como los degradados, los brillos o los paneles de cristal, se quedan fuera.
+          La fotografía cálida convive con los planos y grabados de flora y fauna tropical. Los trazos de latón evocan la trayectoria del sol.
         </p>
-        <p class="muted" data-reveal style="--i:3">Fase 1, octubre de 2026. Documento de trabajo para revisar con los socios de Geniez.</p>
+        <p class="muted" data-reveal style="--i:3">Sistema editorial, diciembre de 2026. Documento de trabajo para revisar con los socios de Geniez.</p>
       </div>
     </section>
 
@@ -131,30 +131,30 @@ const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
     <!-- COLOR: proporciones reales en una sola banda -->
     <section id="color" class="color wrap">
       <div class="color__head">
-        <h2 class="head" data-reveal>Color que sale del logo</h2>
+        <h2 class="head" data-reveal>La luz y los materiales</h2>
         <p data-reveal style="--i:1">
-          El verde y el carbón están medidos sobre el logo. El fondo es mineral, frío como el concreto, no crema. El verde se reserva para la acción y para la energía; el campo oscuro, para los datos y el cierre.
+          El marfil y la piedra sostienen la lectura. El verde nocturno enmarca la fotografía y los datos. El oro indica la luz solar y el verde corporativo identifica las acciones.
         </p>
       </div>
-      <ol class="swatches" aria-label="Paleta en su proporción de uso">
-        <li class="sw sw--bg" data-reveal><span class="sw__name">Mineral</span><span class="nums">#EDEFEA · fondo</span></li>
-        <li class="sw sw--ink" data-reveal style="--i:1"><span class="sw__name">Carbón</span><span class="nums">#2A242A · texto</span></li>
-        <li class="sw sw--deep" data-reveal style="--i:2"><span class="sw__name">Bosque</span><span class="nums">#10241A · campo</span></li>
-        <li class="sw sw--accent" data-reveal style="--i:3"><span class="sw__name">Verde Geniez</span><span class="nums">#0B8349 · acción</span></li>
+      <ol class="swatches" aria-label="Paleta de Geniez">
+        {[
+          ['bg','Marfil','#F8F6EF'],['surface','Piedra','#EAE7DE'],['solar','Oro solar','#FFDA8D'],
+          ['ink','Carbón','#262A26'],['forest','Bosque','#153528'],['deep','Nocturno','#091710'],['accent','Verde Geniez','#096B40']
+        ].map(([token,name,hex],i)=><li class="sw" style={`background:var(--${token});color:var(--${i<3?'ink':'bg'})`}><span>{name}</span><span>{hex}</span></li>)}
       </ol>
-      <p class="color__note small muted">Anchos en proporción de uso: el fondo manda, el verde aparece poco y por eso se ve.</p>
+      <p class="color__note small muted">Proporción orientativa de 65 % de fondos claros, 30 % de imágenes y verde profundo y 5 % de acentos solares.</p>
     </section>
 
     <!-- TIPOGRAFÍA -->
     <section id="tipografia" class="type wrap">
-      <h2 class="type__title" data-reveal>Una sola familia: Geist</h2>
+      <h2 class="type__title" data-reveal>Newsreader y Geist</h2>
       <dl class="specimen">
         <div class="specimen__row" data-reveal>
-          <dt class="small muted">Titular, 64 px, peso 300</dt>
-          <dd class="head">Edificios que generan</dd>
+          <dt class="small muted">Newsreader · Titulares, peso 300</dt>
+          <dd class="head">Arquitectura que genera <em>energía.</em></dd>
         </div>
         <div class="specimen__row" data-reveal>
-          <dt class="small muted">Entrada, 26 px</dt>
+          <dt class="small muted">Geist · Entrada, 26 px</dt>
           <dd class="lead">Cada superficie del edificio puede producir energía si se diseña para ello desde el principio.</dd>
         </div>
         <div class="specimen__row" data-reveal>
@@ -290,7 +290,7 @@ const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
       </div>
       <div class="qa" data-reveal>
         <h3 class="qa__q">¿Y el titular de la marca?</h3>
-        <p class="qa__a">«Edificios que generan». Cabe en una línea, es verdad y dice lo que hace Geniez sin nombrar la tecnología.</p>
+        <p class="qa__a">«Arquitectura que genera energía». La luz revela la tecnología integrada en la vivienda del estudio de Cúcuta.</p>
       </div>
     </section>
 
@@ -414,13 +414,9 @@ const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
   .color__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: 3.5rem; }
   .color__head h2 { grid-column: 1 / 7; }
   .color__head p { grid-column: 8 / 13; }
-  .swatches { display: flex; height: min(62svh, 560px); }
-  .sw { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.2rem; padding: 1.25rem; min-width: 0; font-size: var(--step-small); }
+  .swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); padding:0; }
+  .sw { min-height:10rem; border:1px solid var(--rule); display: flex; flex-direction: column; justify-content: flex-end; gap: 0.2rem; padding: 1.25rem; min-width: 0; font-size: var(--step-small); }
   .sw__name { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.015em; }
-  .sw--bg { flex: 52; background: var(--surface); color: var(--ink); }
-  .sw--ink { flex: 22; background: var(--ink); color: var(--bg); }
-  .sw--deep { flex: 16; background: var(--deep); color: var(--deep-ink); }
-  .sw--accent { flex: 10; background: var(--accent); color: var(--accent-ink); min-width: 9.5rem; }
   .color__note { margin-top: 1rem; }
 
   /* TIPOGRAFÍA */
@@ -481,7 +477,7 @@ const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
   .slip__group { font-size: var(--step-body); font-weight: 600; letter-spacing: 0; margin-top: 1.75rem; margin-bottom: 0.5rem; }
   .slip__group:first-child { margin-top: 0; }
   .slip__row { display: flex; align-items: baseline; gap: 0.5rem; padding-block: 0.3rem; max-width: none; }
-  .slip__row span { white-space: nowrap; }
+  .slip__row span { overflow-wrap: anywhere; }
   .slip__row span:last-child { text-align: right; }
   .slip__row i { flex: 1; min-width: 1.5rem; height: 4px; align-self: center; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Ccircle cx='2' cy='2' r='2' fill='%2359535a'/%3E%3C/svg%3E") 0 50% / 8px 4px repeat-x; }
   .slip__end { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 44px; margin: 1.75rem -2rem 0; padding-inline: 2rem; background: var(--ink); color: var(--bg); font-weight: 500; max-width: none; }
@@ -509,7 +505,7 @@ const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
   .foot__title { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.04em; line-height: 1; max-width: 16ch; }
   .foot__button { background: var(--leaf); color: var(--deep); }
   @media (hover: hover) and (pointer: fine) { .foot__button:hover { background: var(--deep-ink); } }
-  .foot__links { grid-column: 10 / 13; display: grid; gap: 0.5rem; align-content: start; }
+  .foot__links { grid-column: 9 / 13; display: grid; gap: 0.5rem; align-content: start; }
   .foot__legal { margin-top: auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem; color: var(--deep-muted); position: relative; z-index: 1; }
   .foot__name { width: 108vw; margin-left: -1vw; margin-bottom: -16vw; flex: none; }
 
@@ -541,8 +537,6 @@ const inicial = anoSolar.findIndex((m) => m.mes === 'Agosto');
     .cell { min-height: 60px; }
     .color__head h2, .color__head p { grid-column: 1 / -1; }
     .color__head p { margin-top: 1.25rem; }
-    .swatches { flex-direction: column; height: 120svh; max-height: 900px; }
-    .sw--accent { min-width: 0; }
     .specimen__row dt, .specimen__row dd { grid-column: 1 / -1; }
     .specimen__row { display: flex; flex-direction: column-reverse; gap: 0.5rem; }
 

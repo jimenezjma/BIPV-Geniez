@@ -1,7 +1,7 @@
 export const nav = [
   { href: '/soluciones', label: 'Soluciones' },
-  { href: '/como-trabajamos', label: 'Cómo trabajamos' },
   { href: '/proyectos', label: 'Proyectos' },
+  { href: '/como-trabajamos', label: 'Cómo trabajamos' },
   { href: '/geniez', label: 'Geniez' },
   { href: '/conocimiento', label: 'Conocimiento' },
 ] as const;

@@ -1,0 +1,25 @@
+---
+import colibri from '../assets/jardin/colibri-grabado.webp';
+import turpial from '../assets/jardin/turpial-grabado.webp';
+import guayacan from '../assets/jardin/guayacan-grabado.webp';
+import mariposa from '../assets/jardin/mariposa-grabado.webp';
+import hoja from '../assets/jardin/hoja-grabado.webp';
+import pergola from '../assets/jardin/pergola-grabado.webp';
+
+const laminas = { colibri, turpial, guayacan, mariposa, hoja, pergola };
+interface Props {
+  motivo: keyof typeof laminas;
+  eager?: boolean;
+}
+const { motivo, eager = false } = Astro.props;
+const dibujo = laminas[motivo];
+---
+<span aria-hidden="true" class:list={['jardin', motivo]}>
+  <img src={dibujo.src} width={dibujo.width} height={dibujo.height} alt="" loading={eager ? 'eager' : 'lazy'} draggable="false" />
+</span>
+
+<style>
+  .jardin { display: block; pointer-events: none; user-select: none; }
+  .jardin img { display: block; width: 100%; height: auto; }
+  .jardin img { filter:saturate(.78) drop-shadow(0 5px 8px #402a0e0b); }
+</style>

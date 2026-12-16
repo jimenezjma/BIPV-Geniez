@@ -21,11 +21,17 @@ const tipos = ['Vivienda', 'Edificio residencial', 'Comercial u oficinas', 'Indu
 
 <Page title="Contacto" description="Habla con Geniez BIPV Energy: WhatsApp 318 333 7713, teléfono 607 570 4939, geniezsas@gmail.com. Calle 3 No. 7E-90, Quinta Oriental, Cúcuta." cta={false} invitation="Cuéntanos tu proyecto">
   <PageHead
+    motivo="colibri"
     title="Contacto"
     lead="La forma más rápida es WhatsApp. Cuéntanos qué vas a construir y dónde, y te decimos cómo empezar."
     image={vista1}
     alt="Render de la terraza con piscina de la vivienda energía cero, estudio de Geniez en Cúcuta"
-  />
+  >
+    <div class="quick">
+      <a class="button" href={contacto.whatsappHref}>Abrir WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="link" href="#mensaje">Preparar mi mensaje</a>
+    </div>
+  </PageHead>
 
   <section class="channels wrap" aria-label="Canales de contacto">
     <dl class="channels__list">
@@ -61,13 +67,13 @@ const tipos = ['Vivienda', 'Edificio residencial', 'Comercial u oficinas', 'Indu
     </ul>
   </section>
 
-  <section class="write field-surface" aria-labelledby="write-title">
+  <section id="mensaje" class="write field-surface" aria-labelledby="write-title">
     <div class="write__inner wrap">
       <div class="write__head">
         <h2 id="write-title" class="head" data-reveal>Escríbenos</h2>
-        <p data-reveal style="--i:1">Completa lo que sepas y envía. Se abrirá WhatsApp con tu mensaje listo; si lo prefieres, mándalo por correo.</p>
+        <p data-reveal style="--i:1">Completa lo que sepas. Podrás revisar el mensaje en WhatsApp o en tu correo antes de enviarlo.</p>
       </div>
-      <form class="form" action="https://wa.me/573183337713" method="get" target="_blank" data-form>
+      <form class="form" action={contacto.whatsappHref} method="get" target="_blank" data-form>
         <label class="field">
           <span>Tu nombre</span>
           <input name="nombre" autocomplete="name" data-part="Nombre" />
@@ -98,8 +104,8 @@ const tipos = ['Vivienda', 'Edificio residencial', 'Comercial u oficinas', 'Indu
           <textarea name="text" rows="5" required placeholder="Por ejemplo: una casa de dos plantas, queremos tejas solares y saber cuánto podría generar."></textarea>
         </label>
         <div class="form__actions field--wide">
-          <button class="button" type="submit">Enviar por WhatsApp</button>
-          <a class="link form__mail" href={`mailto:${contacto.email}`} data-mail>Enviar por correo</a>
+          <button class="button" type="submit">Continuar en WhatsApp</button>
+          <a class="link form__mail" href={`mailto:${contacto.email}`} data-mail>Abrir en mi correo</a>
         </div>
       </form>
     </div>
@@ -138,7 +144,9 @@ const tipos = ['Vivienda', 'Edificio residencial', 'Comercial u oficinas', 'Indu
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    window.open(`https://wa.me/573183337713?text=${encodeURIComponent(compose())}`, '_blank', 'noopener');
+    const url = new URL(form.action);
+    url.searchParams.set('text', compose());
+    window.open(url.href, '_blank', 'noopener');
   });
   mail?.addEventListener('click', (e) => {
     e.preventDefault();
@@ -162,7 +170,9 @@ const tipos = ['Vivienda', 'Edificio residencial', 'Comercial u oficinas', 'Indu
 </script>
 
 <style>
-  .channels { padding-block: var(--flow) var(--section); }
+  .quick { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+  .channels { padding-block: 1rem var(--section); }
+  .channels__list > div { border-top:1px solid var(--rule); padding-top:1.25rem; }
   .channels__list { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem var(--gutter); }
   .ch { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.4rem; }
   .ch__value { font-size: var(--step-head); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 1.05; text-decoration: none; overflow-wrap: anywhere; transition: color var(--t-hover) ease; }
@@ -179,10 +189,11 @@ const tipos = ['Vivienda', 'Edificio residencial', 'Comercial u oficinas', 'Indu
   .write__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 3rem; padding-block: var(--section); align-items: start; }
   .write__head { grid-column: 1 / 5; display: grid; gap: 1.5rem; }
   .write__head p { max-width: 32ch; }
+  .field { min-width: 0; }
   .form { grid-column: 6 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gutter); }
   .field { display: grid; gap: 0.5rem; font-weight: 500; }
   .field--wide { grid-column: 1 / -1; }
-  .field input, .field select, .field textarea { width: 100%; min-height: 3.25rem; padding: 0.8rem 1rem; background: var(--bg); border: 0; border-bottom: 2px solid var(--plate); border-radius: 0; font: inherit; font-weight: 400; color: var(--ink); transition: border-color var(--t-hover) ease; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 3.25rem; padding: 0.8rem 1rem; background: var(--bg); border: 0; border-bottom: 2px solid #83867d; border-radius: 0; font: inherit; font-weight: 400; color: var(--ink); transition: border-color var(--t-hover) ease; }
   .field textarea { resize: vertical; }
   .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--accent); }
   .field textarea::placeholder { color: var(--muted); }
@@ -200,6 +211,10 @@ const tipos = ['Vivienda', 'Edificio residencial', 'Comercial u oficinas', 'Indu
     .write__head, .form, .map__text, .map__frame, .people h2, .people__list { grid-column: 1 / -1; }
   }
   @media (max-width: 47.99em) {
+    .people__list { grid-template-columns: 1fr; }
+    .person { display: grid; grid-template-columns: 5rem 1fr; gap: 0 1rem; align-items: center; }
+    .person img { grid-row: span 2; margin: 0; aspect-ratio: 1; }
+    .person p { margin: 0; }
     .channels__list { grid-template-columns: 1fr; }
     .form { grid-template-columns: 1fr; }
   }

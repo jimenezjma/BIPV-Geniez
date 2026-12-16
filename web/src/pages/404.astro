@@ -7,11 +7,11 @@ import vista3 from '../assets/estudio/render/jardin-posterior.jpg';
 
 <Page title="Página no encontrada" description="Esta página no existe o cambió de dirección." noindex>
   <section class="nf wrap">
-    <h1 class="display nf__title">Esta página no genera</h1>
+    <h1 class="display nf__title">Página <em>no encontrada</em></h1>
     <div class="nf__text">
-      <p class="lead">La dirección no existe o cambió con la web nueva. Desde aquí puedes seguir:</p>
+      <p class="lead">Error 404. La dirección ha cambiado o ya no existe.</p>
       <ul class="nf__links">
-        <li><a class="link" href="/">Inicio</a></li>
+        <li><a class="button" href="/">Volver al inicio →</a></li>
         {nav.map((n) => <li><a class="link" href={n.href}>{n.label}</a></li>)}
         <li><a class="link" href="/contacto">Contacto</a></li>
       </ul>

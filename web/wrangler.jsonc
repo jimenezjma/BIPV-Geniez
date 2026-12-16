@@ -9,7 +9,9 @@
 	"main": "@astrojs/cloudflare/entrypoints/server",
 	"assets": {
 		"directory": "./dist",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		// Las URLs que no existen muestran nuestra 404.html
+		"not_found_handling": "404-page"
 	},
 	"observability": {
 		"enabled": true

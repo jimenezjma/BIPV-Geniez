@@ -1,9 +1,8 @@
 # URLs de la web anterior (Wiblyx) -> web nueva. 301 permanentes.
 /inicio                                                   /                                          301
-/categorias/nosotros/*                                    /geniez                                    301
-/categorias/nuestros-servicios/*                          /como-trabajamos                           301
-/categorias/nuestro-equipo/*                              /geniez                                    301
-/categorias/*                                             /conocimiento                              301
+/categorias/nosotros/2                                    /geniez                                    301
+/categorias/nuestros-servicios/4                          /como-trabajamos                           301
+/categorias/nuestro-equipo/5                              /geniez                                    301
 /contenido/somos-geniez-sas/183                           /geniez                                    301
 /contenido/estructura-de-costos/195                       /como-trabajamos                           301
 /contenido/dimensionamiento-fotovoltaico/194              /como-trabajamos                           301
@@ -11,7 +10,6 @@
 /contenido/la-revolucion-del-bipv-energia-solar-que/199   /conocimiento/la-revolucion-del-bipv       301
 /contenido/disenar-con-el-sol-ventajas-de-integrar/198    /conocimiento/disenar-con-el-sol           301
 /contenido/que-es-la-arquitectura-solar-y-como-impacta/197 /conocimiento/que-es-la-arquitectura-solar 301
-/contenido/*                                              /conocimiento                              301
 /blog                                                     /conocimiento                              301
 /galeria                                                  /proyectos                                 301
 /video                                                    /proyectos                                 301

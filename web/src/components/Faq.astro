@@ -1,5 +1,5 @@
 ---
-// Preguntas grandes a la izquierda, respuestas abiertas al lado. Nada se pliega.
+import Jardin from './Jardin.astro';
 interface Props {
   title: string;
   items: { q: string; a: string }[];
@@ -18,29 +18,37 @@ const ld = {
 ---
 
 <section class:list={['faq', contained ? 'container faq--contained' : 'wrap']} id={id}>
-  <div class="qa">
-    <h2 class="qa__q qa__q--title">{title}</h2>
-    <div></div>
+  <div class="faq__head">
+    <h2 class="head" data-reveal>{title}</h2>
+    <Jardin motivo="hoja" />
   </div>
-  {items.map((i) => (
-    <div class="qa" data-reveal>
-      <h3 class="qa__q">{i.q}</h3>
-      <p class="qa__a">{i.a}</p>
-    </div>
-  ))}
+  <div class="faq__items">
+    {items.map((item) => (
+      <details class="qa" data-reveal>
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
+  </div>
   {schema && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
 </section>
 
 <style>
-  .faq { padding-block: var(--section); display: grid; row-gap: 80px; }
-  .faq--contained { padding-block: var(--flow); }
-  .qa { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
-  .qa__q { grid-column: 1 / 7; font-size: var(--step-mid); line-height: 1.1; letter-spacing: var(--display-tracking); }
-  .qa__q--title { color: var(--muted); }
-  .qa__a { grid-column: 8 / 13; line-height: 1.55; max-width: 40ch; }
-  @media (max-width: 47.99em) {
-    .faq { row-gap: 56px; }
-    .qa__q, .qa__a { grid-column: 1 / -1; }
-    .qa__a { margin-top: 12px; }
+  .faq { padding-block: var(--flow); display: grid; grid-template-columns: 4fr 6fr; gap: 8%; align-items: start; }
+  .faq__head { position: sticky; top: 6rem; }
+  .faq__head :global(.hoja) { width: min(58%, 15rem); margin: 2.4rem auto 0 6%; }
+  .qa { border-top:1px solid var(--rule); padding-block:1.5rem; }
+  .qa:last-child { border-bottom:1px solid var(--rule); }
+  summary { display:flex; justify-content:space-between; gap:1rem; cursor:pointer; font:400 clamp(1.4rem,2.1vw,2rem)/1.15 var(--font-display); color:var(--forest); }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; font:300 1.4rem var(--font); }
+  details[open] summary::after { content:'−'; }
+  .qa p { margin-top: .9rem; max-width: 54ch; line-height: 1.55; }
+  @media (max-width: 56.24em) {
+    .faq { grid-template-columns: 1fr; gap: 2.5rem; }
+    .faq__head { position: relative; top: auto; display: flex; align-items: center; gap: 1rem; }
+    .faq__head h2 { max-width: 11ch; }
+    .faq__head :global(.hoja) { width: min(25%, 7rem); margin: 0; }
+
   }
 </style>

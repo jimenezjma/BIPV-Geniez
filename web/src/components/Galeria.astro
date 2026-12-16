@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  items: CollectionEntry<'proyectos'>['data']['galeria'];
+  estudio: boolean;
+  original: (src:string) => string;
+}
+const { items, estudio, original } = Astro.props;
+const groups = (['Arquitectura','Ingeniería'] as const).filter(group => items.some(i => i.grupo === group));
+const slides = groups.flatMap(group => items.filter(i => i.grupo === group));
+---
+<section class="album wrap" id="galeria" aria-labelledby="gallery-title">
+  <span class="eyebrow">Galería del {estudio ? 'estudio' : 'proyecto'}</span>
+  <h2 id="gallery-title" class="head">El proyecto en <em>imágenes</em></h2>
+  <div class="controls">
+    {groups.map(group => <button data-group={group}>{group}</button>)}
+    <span class="count nums" aria-live="polite"></span>
+    <button data-prev aria-label="Imagen anterior">←</button>
+    <button data-next aria-label="Imagen siguiente">→</button>
+  </div>
+  <div class="plates">
+    {slides.map(g => <figure data-type={g.grupo}>
+      <a data-zoom href={original(g.src.src)} title="Ampliar imagen"><Image src={g.src} alt={g.alt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 64em) 65vw, 100vw" /></a>
+      <figcaption>{g.pie || g.alt}</figcaption>
+    </figure>)}
+  </div>
+  <div class="thumbs">
+    {slides.map((g,i) => <button aria-label={g.pie || g.alt} data-index={i}><Image src={g.src} width={180} alt="" /></button>)}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.album').forEach(album => {
+    const shots = [...album.querySelectorAll('figure')];
+    const groups = album.querySelectorAll<HTMLButtonElement>('[data-group]');
+    const thumbs = [...album.querySelectorAll<HTMLButtonElement>('[data-index]')];
+    const strip = album.querySelector<HTMLElement>('.thumbs')!;
+    const plates = album.querySelector<HTMLElement>('.plates')!;
+    let current = 0;
+    function show(n:number) {
+      current = (n+shots.length)%shots.length;
+      const group = shots[current].dataset.type;
+      shots.forEach((el,i) => el.hidden = i!==current);
+      thumbs.forEach((el,i) => {
+        el.hidden = shots[i].dataset.type!==group;
+        el.setAttribute('aria-pressed', String(i===current));
+      });
+      groups.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.group===group)));
+      album.querySelector('.count')!.textContent = String(current+1).padStart(2,'0')+' / '+slidesCount;
+      const t = thumbs[current];
+      strip.scrollLeft = t.offsetLeft + (t.offsetWidth-strip.clientWidth)/2;
+    }
+    const slidesCount = shots.length;
+    groups.forEach(el => el.onclick = () => show(shots.findIndex(s => s.dataset.type===el.dataset.group)));
+    thumbs.forEach((el,i) => el.onclick = () => show(i));
+    album.querySelector('[data-prev]')!.addEventListener('click',()=>show(current-1));
+    album.querySelector('[data-next]')!.addEventListener('click',()=>show(current+1));
+    album.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      const onImage = plates.contains(document.activeElement);
+      const onThumb = strip.contains(document.activeElement);
+      show(current+(e.key==='ArrowLeft'?-1:1));
+      if(onImage) shots[current].querySelector('a')!.focus({preventScroll:true});
+      if(onThumb) thumbs[current].focus({preventScroll:true});
+    });
+    let start: Touch | undefined;
+    plates.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:undefined,{passive:true});
+    plates.addEventListener('touchend',e=>{
+      if(!start) return;
+      const dx=e.changedTouches[0].clientX-start.clientX;
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*2) show(current+(dx<0?1:-1));
+      start=undefined;
+    });
+    album.classList.add('ready');
+    const selected = new URLSearchParams(location.search).get('imagen');
+    const initial = shots.findIndex(shot => shot.querySelector('a')!.pathname.split('/').pop()?.split('.')[0] === selected);
+    show(Math.max(0,initial));
+  });
+</script>
+<style>
+  .album { padding-block:var(--flow); }
+  h2 { margin-block:.8rem 2rem; }
+  .controls,.thumbs { display:none; }
+  .ready .controls,.ready .thumbs { display:flex; align-items:center; gap:1rem; }
+  .controls { border-top:1px solid var(--rule); padding-block:1rem; flex-wrap:wrap; }
+  .controls button { min-height:44px; font-size:1rem; color:var(--forest); }
+  .controls button[aria-pressed=true] { box-shadow: inset 0 -2px var(--accent); }
+  .count { margin-left:auto; font-size:.9rem; }
+  button[data-prev],button[data-next] { border:1px solid var(--rule); width:44px; border-radius:50%; font-size:1.25rem; }
+  .plates { background:var(--surface); }
+  figure a { display:block; }
+  figure img { height:min(68svh,76vw); width:100%; object-fit:contain; animation:fade .45s ease-out; }
+  figcaption { background:var(--bg); padding-block:1rem; font-size:1rem; }
+  .thumbs { position:relative; overflow:auto; padding:6px; }
+  .thumbs button { flex:none; opacity:.6; }
+  .thumbs button[aria-pressed=true] { opacity:1; box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent); }
+  .thumbs button[hidden] { display:none; }
+  .thumbs img { width:clamp(76px,10vw,145px); aspect-ratio:4/3; object-fit:cover; }
+  @keyframes fade { from { opacity:.25; } }
+  @media(max-width:32em) {
+    .ready .controls { gap:.6rem; }
+    .controls button[data-group] { width:46%; }
+    .count { margin:0 auto 0 0; }
+    figure img { height:90vw; }
+  }
+</style>

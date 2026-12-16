@@ -1,140 +1,199 @@
 ---
-// Hero de la Home: arquitectura BIPV a pantalla completa, el titular arriba a la izquierda,
-// y abajo la referencia de la foto (con su crédito) y las superficies que trabajamos.
 import { Image } from 'astro:assets';
-import { referencias } from '../data/referencias';
+import casa from '../assets/estudio/portada.png';
 import { contacto } from '../data/contacto';
-import { soluciones } from '../data/soluciones';
+import { superficies, fmt } from '../data/estudio';
 
-const accesos = soluciones.slice(0, 4);
+const escalera = superficies[2];
+const balcon = superficies[3];
 ---
 
-<section class="hp" aria-labelledby="hp-title" data-hero>
-  <div class="hp__media">
-    {referencias.map((r, i) => (
-      <Image
-        class:list={['hp__img', { 'is-on': i === 0 }]}
-        src={r.img}
-        alt={r.alt}
-        widths={[960, 1440, 1920, 2560]}
-        sizes="100vw"
-        loading={i === 0 ? 'eager' : 'lazy'}
-        fetchpriority={i === 0 ? 'high' : 'auto'}
-        style={`object-position:${r.foco}`}
-        data-slide={i}
-      />
-    ))}
-    <div class="hp__scrim" aria-hidden="true"></div>
-  </div>
-
-  <div class="hp__content wrap">
-    <h1 id="hp-title" class="hp__title">Edificios que generan energía</h1>
-    <p class="hp__lead">
-      Diseñamos e integramos sistemas fotovoltaicos en fachadas, cubiertas y vidrio, del estudio de viabilidad a la obra terminada.
-    </p>
-    <div class="hp__actions">
-      <a class="button hp__button" href={contacto.whatsappHref}>Habla con Geniez</a>
-      <a class="hp__link" href="/soluciones">Ver soluciones</a>
+<section class="hero" aria-labelledby="hp-title" data-hero>
+  <div class="scene">
+    <Image src={casa} alt="Recreación de la vivienda energía cero de Cúcuta con vidrio fotovoltaico en la escalera y las barandas de ambos niveles"
+      widths={[960, 1280, 1774]} sizes="(max-width: 760px) 125svh, max(100vw, 185svh)"
+      loading="eager" fetchpriority="high" quality={88} />
+    <div class="light" aria-hidden="true">
+      <svg viewBox="0 0 1774 887" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#ffdf92">
+        <defs>
+          <pattern id="cells" width="16" height="24" patternUnits="userSpaceOnUse">
+            <rect width="16" height="24" fill="#d99319" fill-opacity=".26" stroke-width=".75"/>
+          </pattern>
+        </defs>
+        <g class="zone upper" stroke-width="2.2" fill="url(#cells)">
+          <path d="M768 365 930 241 1071 260V351L930 331 768 422Z M930 241V331"/>
+          <path stroke-width="1.4" fill="none" d="M815 329V395 M869 288V365 M1000 250V341 M757 352L930 219 1082 240 M768 336V359 M930 205V233 M1071 226V251"/>
+        </g>
+        <g class="zone lower" stroke-width="2.2" fill="url(#cells)">
+          <path d="M729 479 866 431 1072 448V534L866 526 729 545Z M866 431V526"/>
+          <path stroke-width="1.4" fill="none" d="M729 458V430M1072 428V398M717 417L866 369 1085 385 M1094 439V544M1077 537H1110 M794 456V536 M969 440V530"/>
+        </g>
+        <g class="zone stair" stroke-width="1.4">
+          <path stroke-width="2.2" fill="url(#cells)" d="M1292 238 1458 282V658L1292 674Z M1334 249V670 M1376 260V666 M1418 271V662"/>
+          <path d="M1290 219V182M1458 264V225M1276 192L1470 243 M1280 376L1470 406M1280 524L1470 531M1280 692L1470 674"/>
+        </g>
+      </svg>
     </div>
   </div>
-
-  <div class="hp__bar wrap">
-    <div class="hp__ref" aria-live="polite">
-      <button class="hp__arrow" type="button" data-prev aria-label="Referencia anterior">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
-      </button>
-      <button class="hp__arrow" type="button" data-next aria-label="Referencia siguiente">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
-      </button>
-      {referencias.map((r, i) => (
-        <p class="hp__caption" data-caption={i} hidden={i !== 0}>
-          <span class="hp__obra">{r.solucion} · {r.obra}, {r.lugar}</span>
-          <span class="hp__credit">Referencia BIPV, no es obra de Geniez. Foto: <a href={r.fuente}>{r.credito}, {r.licencia}</a></span>
-        </p>
-      ))}
+  <div class="wrap layout">
+    <div class="copy">
+      <h1 id="hp-title">Arquitectura<br/>que genera <br/><em>energía.</em></h1>
+      <p>Integramos tecnología solar en fachadas, cubiertas y vidrios desde el primer plano hasta la instalación.</p>
+      <a class="button" href={contacto.whatsappHref}>Habla con Geniez <span aria-hidden="true">↗</span></a>
     </div>
-    <nav class="hp__nav" aria-label="Superficies que generan">
-      {accesos.map((s) => <a href={`/soluciones#${s.id}`}>{s.corto}</a>)}
-    </nav>
+    <div class="tools">
+      <button type="button" hidden aria-expanded="false" aria-controls="superficies">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="16" cy="16" r="6"/>
+          {Array.from({length:12}, (_,i) => <path transform={`rotate(${i*30} 16 16)`} d="M16 2V7"/>)}
+        </svg>
+        <span>Ver dónde genera energía</span>
+      </button>
+      <div id="superficies" hidden>
+        <span>Barandas · {fmt(balcon.kwp)} kWp en total</span>
+        <span>Vidrio de escalera · {fmt(escalera.kwp)} kWp</span>
+      </div>
+      <a href="/proyectos/vivienda-energia-cero-cucuta">Estudio en Cúcuta <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-hero]').forEach((hero) => {
-    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
-    const captions = [...hero.querySelectorAll<HTMLElement>('[data-caption]')];
-    let i = 0;
-    let timer: number | undefined;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const show = (n: number) => {
-      i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
-      captions.forEach((c, k) => (c.hidden = k !== i));
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const scene = hero.querySelector<HTMLElement>('.scene')!;
+  const light = hero.querySelector<HTMLElement>('.light')!;
+  const button = hero.querySelector('button')!;
+  const info = hero.querySelector<HTMLElement>('#superficies')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const automatic = matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)');
+  button.hidden = false;
+
+  function position(x: number, y: number) {
+    light.style.setProperty('--x', x + 'px');
+    light.style.setProperty('--y', y + 'px');
+  }
+  // The image and SVG share a centered 2:1 crop. Keep the light on the glass.
+  function focusOnGlass(progress: number) {
+    const {width, height} = scene.getBoundingClientRect();
+    const scale = Math.max(width / 1774, height / 887);
+    const x = 40 + 448 * Math.max(0, (progress - .4) / .6);
+    const y = -140 + 170 * Math.min(1, progress / .4);
+    position(width / 2 + x * scale, height / 2 + y * scale);
+  }
+  let frame = 0;
+  function intro(start: number) {
+    const tick = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 3500));
+      focusOnGlass((1 - Math.cos(Math.PI * t)) / 2);
+      if (t < 1) frame = requestAnimationFrame(tick);
     };
-    const play = () => {
-      if (reduce) return;
-      clearInterval(timer);
-      timer = window.setInterval(() => !document.hidden && show(i + 1), 7000);
-    };
-    hero.querySelector('[data-prev]')?.addEventListener('click', () => { show(i - 1); play(); });
-    hero.querySelector('[data-next]')?.addEventListener('click', () => { show(i + 1); play(); });
-    play();
+    frame = requestAnimationFrame(tick);
+  }
+  function reset() {
+    cancelAnimationFrame(frame);
+    focusOnGlass(1);
+  }
+  window.addEventListener('resize', reset);
+  function syncMode() {
+    reset();
+    hero.classList.toggle('auto', automatic.matches);
+    if (!reduce.matches && !automatic.matches && info.hidden) intro(performance.now());
+  }
+  reduce.addEventListener('change', syncMode);
+  automatic.addEventListener('change', syncMode);
+  syncMode();
+  new IntersectionObserver(([entry]) => {
+    hero.classList.toggle('offscreen', !entry.isIntersecting);
+  }).observe(scene);
+
+  function follow(event: PointerEvent) {
+    if (automatic.matches || reduce.matches || !info.hidden) return;
+    const rect = scene.getBoundingClientRect();
+    if (event.clientY > rect.bottom) return;
+    cancelAnimationFrame(frame);
+    position(event.clientX - rect.left, event.clientY - rect.top);
+  }
+  hero.addEventListener('pointermove', follow);
+  hero.addEventListener('pointerdown', follow);
+  hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') reset(); });
+  button.addEventListener('click', () => {
+    reset();
+    info.hidden = !info.hidden;
+    hero.classList.toggle('show', !info.hidden);
+    button.setAttribute('aria-expanded', String(!info.hidden));
+    button.querySelector('span')!.textContent = info.hidden ? 'Ver dónde genera energía'
+      : automatic.matches && !reduce.matches ? 'Reanudar recorrido' : 'Volver a la vista inicial';
   });
 </script>
 
 <style>
-  .hp { --heading: #fff; position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; color: #fff; background: #14191a; overflow: hidden; }
-  .hp__media { position: absolute; inset: 0; }
-  .hp__media :global(.hp__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1400ms var(--ease-in-out); }
-  .hp__media :global(.hp__img.is-on) { opacity: 1; }
+  .hero { position: relative; isolation: isolate; color: #fffcf3; background: #091710; }
+  .scene, .light, .scene img, .light svg, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scene { z-index: -2; overflow: hidden; }
+  .scene img { object-fit: cover; }
+  .light {
+    background: radial-gradient(circle at var(--x,77%) var(--y,53%), #ffc44530, transparent 22%);
+    mask-image: radial-gradient(circle clamp(145px, 17vw, 350px) at var(--x,77%) var(--y,53%), black 35%, transparent);
+  }
+  .light svg { filter: drop-shadow(0 0 4px #ffa100); }
+  .auto .light { mask-image: none; background: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .hp__media :global(.hp__img) { transform: scale(1.06); transition: opacity 1400ms var(--ease-in-out), transform 9000ms linear; }
-    .hp__media :global(.hp__img.is-on) { transform: scale(1); }
+    .auto:not(.show) .zone { animation: illuminate 12s ease-in-out infinite; }
+    .auto:not(.show) .upper { animation-delay: -1s; }
+    .auto:not(.show) .lower { animation-delay: -9s; }
+    .auto:not(.show) .stair { animation-delay: -5s; }
+    .auto.offscreen:not(.show) .zone { animation-play-state: paused; }
   }
-  /* velo neutro solo bajo el texto: arriba a la izquierda y la franja inferior */
-  .hp__scrim { position: absolute; inset: 0; background:
-    linear-gradient(100deg, rgb(10 14 14 / 0.72) 0%, rgb(10 14 14 / 0.42) 42%, rgb(10 14 14 / 0) 72%), /* taste-skill-ignore: velo neutro sobre foto */
-    linear-gradient(0deg, rgb(10 14 14 / 0.55) 0%, rgb(10 14 14 / 0) 26%); } /* taste-skill-ignore */
-
-  .hp__content { position: relative; z-index: 1; align-self: start; padding-top: clamp(8rem, 18svh, 11rem); display: grid; gap: 1.75rem; justify-items: start; max-width: 60rem; }
-  .hp__title { font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5.75rem); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 1.02; max-width: 15ch; }
-  .hp__lead { font-size: var(--step-lead); line-height: 1.4; letter-spacing: -0.01em; font-weight: 400; max-width: 34ch; color: #fff; }
-  .hp__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 0.5rem; }
-  .hp__button { background: #fff; color: var(--ink); }
-  .hp__link { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; text-decoration-color: rgb(255 255 255 / 0.5); transition: text-decoration-color var(--t-hover) ease; }
-  @media (hover: hover) and (pointer: fine) {
-    .hp__button:hover { background: var(--accent); color: var(--accent-ink); }
-    .hp__link:hover { text-decoration-color: #fff; }
+  @keyframes illuminate {
+    0%, 42%, 100% { opacity: 0; }
+    9%, 32% { opacity: 1; }
   }
-
-  .hp__bar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding-block: 1.5rem calc(1.75rem + var(--radius-panel)); }
-  .hp__ref { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0.5rem 0.6rem; max-width: 46rem; }
-  .hp__arrow { width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: rgb(255 255 255 / 0.14); transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
-  .hp__arrow svg { width: 20px; height: 20px; }
-  .hp__arrow:active { transform: scale(0.94); }
-  @media (hover: hover) and (pointer: fine) { .hp__arrow:hover { background: rgb(255 255 255 / 0.28); } }
-  .hp__caption { display: grid; gap: 0.1rem; margin-left: 0.75rem; max-width: none; }
-  .hp__obra { font-weight: 500; }
-  .hp__credit { font-size: var(--step-small); color: rgb(255 255 255 / 0.8); }
-  .hp__credit a { color: inherit; text-underline-offset: 0.2em; }
-  .hp__nav { display: flex; gap: 1.75rem; font-weight: 500; }
-  .hp__nav a { color: #fff; text-decoration: none; padding-block: 0.4rem; text-underline-offset: 0.4em; text-decoration-thickness: 1px; }
-  @media (hover: hover) and (pointer: fine) { .hp__nav a:hover { text-decoration-line: underline; } }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .hp__content > * { opacity: 0; transform: translateY(18px); animation: hp-rise 900ms var(--ease-out) forwards; }
-    :global(.js) .hp__content > :nth-child(2) { animation-delay: 120ms; }
-    :global(.js) .hp__content > :nth-child(3) { animation-delay: 220ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .light { mask-image: none; background: none; }
   }
-  @keyframes hp-rise { to { opacity: 1; transform: none; } }
-
-  @media (max-width: 63.99em) {
-    .hp__nav { display: none; }
+  .show .light { mask-image: none; background: #071d1833; }
+  .hero::after { content: ''; z-index: -1; background:
+    linear-gradient(180deg,#06120fd9,transparent 24%,transparent 70%,#03120ee6),
+    linear-gradient(90deg,#06130fee 0%,#08160fa6 32%,transparent 60%); }
+  .layout { min-height: max(42rem, 100svh); display: flex; flex-direction: column; padding-top: clamp(7rem,14svh,11rem); }
+  .copy { margin-block: auto; padding-block: 2rem; }
+  h1 { color: inherit; font-size: min(7.65vw,12svh,8.3rem); line-height: .94; letter-spacing: -.045em; }
+  em { color: #ffda8d; }
+  p { max-width: min(38vw, 25rem); line-height: 1.5; font-size: clamp(1rem,1.35vw,1.25rem); margin: 1.35rem 0 1.8rem; }
+  .button { background: #faffef; color: var(--deep); font-size: 1rem; gap: 1.4rem; }
+  .button span { font-size: 1.25rem; }
+  .button:hover { background: #ffda8d; }
+  .tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid #ffffff42; padding-block: clamp(1rem, 2.7svh, 2rem); font-size: .925rem; }
+  .tools a, button { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; text-decoration: none; }
+  .tools a { margin-left: auto; }
+  .tools a:hover, button:hover, .tools svg { color: #ffda8d; }
+  .tools svg { width: 28px; }
+  #superficies { display: flex; gap: 1.2rem; color: #ffe2a8; }
+  .hero :focus-visible { outline-color: #ffda8d; }
+  @media (max-aspect-ratio: 17/10) {
+    .scene { width: max(100%, 170svh); left: auto; right: min(0px, (100vw - 170svh) * .31); }
   }
-  @media (max-width: 47.99em) {
-    .hp__content { padding-top: 7.5rem; }
-    .hp__scrim { background: /* taste-skill-ignore: velo sobre foto */ linear-gradient(180deg, rgb(10 14 14 / 0.66) 0%, rgb(10 14 14 / 0.3) 55%, rgb(10 14 14 / 0.6) 100%); }
-    .hp__ref { grid-template-columns: auto auto 1fr; }
-    .hp__caption { grid-column: 1 / -1; margin-left: 0; }
+  @media (max-aspect-ratio: 6/5) {
+    .scene { width: 200svh; right: calc((100vw - 200svh) * .25); }
+    .hero::after { background: linear-gradient(#06120fe6,transparent 24%,transparent 65%,#03120ef5),linear-gradient(90deg,#06130fee,#08160fa6 36%,transparent 64%); }
+  }
+  @media (max-width: 62em) {
+    #superficies { flex-direction: column; gap: .15rem; }
+  }
+  @media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+    .hero { --photo: min(54svh, 98vw); }
+    .scene { top: 3rem; left: 50%; width: calc(var(--photo) * 2); height: var(--photo); transform: translateX(-63%); }
+    .scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(#091710, transparent 20%); }
+    .hero::after { background: linear-gradient(#06130fe6,transparent 16svh,transparent calc(var(--photo) * .73 + 3rem),#091710 calc(var(--photo) + 3rem)); }
+    .layout { min-height: 100svh; padding-top: calc(var(--photo) * .83 + 3rem); }
+    .copy { padding-block: 1rem 1.5rem; }
+    h1 { font-size: min(11.8vw,5.5rem); line-height: .99; text-shadow: 0 2px 12px #07150e99; }
+    h1 br:last-of-type { display: none; }
+
+    p { max-width: 38ch; font-size: 1rem; margin-block: 1rem 1.3rem; }
+    .tools { font-size: .82rem; flex-wrap: wrap; gap: .35rem; padding-block: .7rem; }
+    .tools svg { width: 21px; }
+    .tools a, button { gap: .35rem; }
+    #superficies { order: 3; width: 100%; }
   }
 </style>

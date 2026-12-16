@@ -17,6 +17,7 @@ galeria:
     alt: Render aéreo de la vivienda con la cubierta solar sobre la terraza, jardineras y barandillas de vidrio
     pie: Vista aérea. La cubierta de la terraza genera; las barandillas de vidrio rodean las terrazas verdes.
   - src: ./diagrama.jpg
+    grupo: Ingeniería
     alt: Diagrama de Geniez con la cubierta de tejas solares, la pérgola de vidrio fotovoltaico de color y los paneles semiflexibles en fachada
     pie: Dónde genera la casa.
   - src: ./interior-escalera.jpg
@@ -35,12 +36,15 @@ galeria:
     alt: Render de la fachada posterior desde el jardín
     pie: Fachada posterior desde el jardín.
   - src: ./trayectoria-solar.jpg
+    grupo: Ingeniería
     alt: Modelo de la vivienda con la trayectoria solar de Cúcuta dibujada sobre ella
     pie: Trayectoria solar sobre el modelo.
   - src: ./bimsolar.jpg
+    grupo: Ingeniería
     alt: Modelo BIMsolar de la vivienda con 22,2 kWp, 170,7 metros cuadrados de módulos y 23.928 kWh de generación
     pie: Modelo energético en BIMsolar.
   - src: ./calculo.jpg
+    grupo: Ingeniería
     alt: Hoja de cálculo de generación por superficie y simulación PVWatts para Cúcuta
     pie: Cálculo por superficie y simulación PVWatts.
 superficies:

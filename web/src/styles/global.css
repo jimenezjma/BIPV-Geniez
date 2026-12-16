@@ -2,24 +2,27 @@
 @import '@fontsource-variable/geist/wght.css';
 @import '@fontsource-variable/newsreader/opsz.css';
 
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+
 :root {
+  --solar: #ffda8d;
   /* color: verde y carbón muestreados del logo */
-  --bg: #f2f4f0;          /* papel: claro y neutro, con un punto verde, nunca crema */
-  --surface: #e9ece5;     /* un paso de tono */
+  --bg: #f8f6ef;
+  --surface: #eae7de;     /* un paso de tono */
   /* capas de tinte, de la más clara a la más intensa (sin sombras: la profundidad la da el color) */
-  --tint-1: #e3eee1;      /* lima lavado */
-  --tint-2: #d2e5d5;      /* menta */
-  --tint-3: #b8d7bf;      /* salvia */
-  --tint-slate: #c3d3d6;  /* pizarra: el contrapunto frío */
-  --forest: #123d26;      /* verde bosque: títulos y tinta de acción */
-  --plate: #c9cacd;       /* gris de los renders del estudio */
-  --ink: #2a242a;         /* carbón del logo, un punto más profundo para texto */
-  --muted: #59535a;
-  --accent: #0b8349;      /* verde Geniez */
-  --accent-press: #08703d;
+  --tint-1: #edeae1;
+  --tint-2: #e2dfd3;
+  --tint-3: #d2d3c5;
+  --tint-slate: #deddd5;
+  --forest: #153528;      /* verde bosque: títulos y tinta de acción */
+  --plate: #eae7de;
+  --ink: #262a26;         /* carbón del logo, un punto más profundo para texto */
+  --muted: #565b54;
+  --accent: #096b40;      /* verde Geniez */
+  --accent-press: #146448;
   --accent-ink: #ffffff;
-  --deep: #10241a;        /* campo oscuro: datos y cierre */
-  --deep-ink: #edefea;
+  --deep: #091710;        /* campo oscuro: datos y cierre */
+  --deep-ink: #f8f6ef;
   --deep-muted: #b4c2b9;
   --leaf: #7fd3a2;        /* verde sobre campo oscuro */
 
@@ -29,7 +32,8 @@
   --font: 'Geist Variable', 'Geist', system-ui, sans-serif;
   --font-display: 'Newsreader Variable', 'Newsreader', Georgia, serif; /* títulos: serif ligera, eco de la serifa del logo */
   --display-weight: 300;
-  --display-tracking: -0.015em; /* la serif respira: nada de tracking apretado */
+  --rule: #15352838;
+  --display-tracking: -.032em;
 
   /* cinco tamaños */
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
@@ -37,15 +41,15 @@
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   --step-mid: clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem);
   --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
-  --step-display: clamp(3rem, 1rem + 8.6vw, 10rem); /* cifras y títulos de página */
+  --step-display: clamp(2.6rem, 7.65vw, 7rem); /* cifras y títulos de página */
   /* el monumento es el logotipo, no un tamaño de letra */
 
-  --margin: clamp(1rem, 2.2vw, 2rem);
+  --margin: clamp(1.25rem, 5vw, 6rem);
   --gutter: clamp(1rem, 2vw, 2rem);
-  --section: clamp(7.5rem, 13vw, 13rem);
-  --radius: 14px;          /* botones y piezas pequeñas */
-  --radius-panel: 24px;    /* paneles de sección */
-  --radius-media: 14px;    /* imágenes dentro de paneles */
+  --section: clamp(4.8rem, 8.8vw, 9rem);
+  --radius: 999px;         /* botones y piezas pequeñas */
+  --radius-panel: 4px;     /* paneles de sección */
+  --radius-media: 3px;     /* imágenes dentro de paneles */
   --container: 1320px;
   --flow: clamp(4.5rem, 8vw, 7.5rem); /* el mismo respiro entre todas las secciones del Home */
 
@@ -59,7 +63,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+main { overflow: clip; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--step-body); line-height: 1.5; letter-spacing: -0.01em; font-kerning: normal; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd { margin: 0; }
 ul[class], ol[class] { padding: 0; list-style: none; }
@@ -92,7 +97,7 @@ p + p { margin-top: 0.9em; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 
 /* botón: un solo tipo, esquinas suaves */
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0 1.5rem; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius); text-decoration: none; font-weight: 500; white-space: nowrap; transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: .75rem 1.5rem; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius); text-decoration: none; font-weight: 500; text-align: center; transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease; }
 .button:active { transform: scale(0.97); }
 .button--quiet { background: var(--forest); color: #fff; }
 .link { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 0.07em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color var(--t-hover) ease; }
@@ -114,8 +119,7 @@ p + p { margin-top: 0.9em; }
   .js .reveal-shutter[data-reveal].is-in .shutter img { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] { opacity: 0; transition: opacity 400ms ease; }
-  .js [data-reveal].is-in { opacity: 1; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* piezas compartidas entre páginas */
@@ -127,7 +131,7 @@ p + p { margin-top: 0.9em; }
 .field-deep .muted { color: var(--deep-muted); }
 .field-plate { background: var(--plate); }
 .field-surface { background: var(--surface); }
-.skip { position: absolute; left: var(--margin); top: -4rem; z-index: 50; background: var(--ink); color: var(--bg); padding: 0.75rem 1rem; text-decoration: none; }
+.skip { position: fixed; left: var(--margin); top: -4rem; z-index: 50; background: var(--ink); color: var(--bg); padding: 0.75rem 1rem; text-decoration: none; }
 .skip:focus { top: 0.75rem; }
 .prose { max-width: 40rem; }
 .prose h2 { font-size: var(--step-mid); margin-top: 3.5rem; margin-bottom: 1rem; }
@@ -141,3 +145,17 @@ p + p { margin-top: 0.9em; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .prose thead th { font-weight: 600; }
 .prose-wide-table { overflow-x: auto; }
+.shutter { display: block; overflow: hidden; border-radius: var(--radius-media); }
+.field-deep :focus-visible { outline-color: var(--leaf); }
+@media (max-width: 36em) {
+  .wrap, .container { --margin: 1.2rem; }
+  .button { font-size: 1rem; padding-inline: 1.15rem; }
+  .grid > * { min-width: 0; }
+  .prose { min-width: 0; overflow-wrap: anywhere; }
+}
+
+.eyebrow { font: 500 .75rem/1.5 var(--font); letter-spacing: .14em; text-transform: uppercase; }
+.prose { line-height: 1.75; }
+.prose blockquote { border-left: 2px solid var(--accent); padding-inline-start: 1.3rem; font: italic 350 var(--step-mid)/1.25 var(--font-display); margin-block: 2rem; }
+main > :not([data-hero]) .button, .foot .button { min-height: 3rem; font-size: 1rem; }
+.field-deep :focus-visible { outline-color: var(--solar); }

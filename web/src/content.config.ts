@@ -23,7 +23,7 @@ const proyectos = defineCollection({
       fuente_datos: z.string(),
       portada: image(),
       portada_alt: z.string(),
-      galeria: z.array(z.object({ src: image(), alt: z.string(), pie: z.string().optional() })).default([]),
+      galeria: z.array(z.object({ grupo: z.enum(['Arquitectura', 'Ingeniería']).default('Arquitectura'), src: image(), alt: z.string(), pie: z.string().optional() })).default([]),
       superficies: z
         .array(z.object({ nombre: z.string(), tecnologia: z.string(), kwp: z.number(), mwh: z.number() }))
         .default([]),

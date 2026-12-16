@@ -46,9 +46,11 @@ const {
   .slip__row span:last-child { text-align: right; }
   .slip__row i { flex: 1; min-width: 1.5rem; height: 4px; align-self: center; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Ccircle cx='2' cy='2' r='2' fill='%2359535a'/%3E%3C/svg%3E") 0 50% / 8px 4px repeat-x; }
   .slip__end { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 44px; margin: 1.75rem -2rem 0; padding-inline: 2rem; background: var(--ink); color: var(--bg); font-weight: 500; max-width: none; }
-  @media (max-width: 47.99em) {
+  @media (max-width: 60em) {
     .process__head, .slip { grid-column: 1 / -1; }
     .slip { margin-top: 2.5rem; padding-inline: 1.25rem; max-width: none; }
-    .slip__end { margin-inline: -1.25rem; padding-inline: 1.25rem; }
+    .slip__row { flex-wrap: wrap; justify-content: space-between; font-size: 1rem; }
+    .slip__row i { min-width: 0; }
+    .slip__end { flex-wrap: wrap; gap: 0 .5rem; padding-block: .75rem; margin-inline: -1.25rem; padding-inline: 1.25rem; }
   }
 </style>

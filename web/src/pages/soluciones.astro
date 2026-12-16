@@ -7,6 +7,7 @@ import { soluciones } from '../data/soluciones';
 
 <Page title="Soluciones" description="Cubiertas y tejas solares, fachadas solares, vidrio fotovoltaico, pérgolas y barandillas, sistemas BAPV y soluciones a medida: así puede generar energía un edificio.">
   <PageHead
+
     title="Soluciones"
     lead="Seis formas de que un edificio genere. Cuatro se integran en la arquitectura, una se añade a lo que ya existe y la última se diseña para un solo proyecto."
   />
@@ -16,6 +17,7 @@ import { soluciones } from '../data/soluciones';
       {soluciones.map((s, i) => (
         <li data-reveal style={`--i:${i}`}>
           <a class="index__row" href={`#${s.id}`} data-preview={s.id}>
+            <span class="eyebrow">0{i+1}</span>
             <span class="index__name">{s.nombre}</span>
             <span class="index__frase">{s.frase}</span>
           </a>
@@ -32,7 +34,7 @@ import { soluciones } from '../data/soluciones';
   <div class="blocks">
     {soluciones.map((s) => (
       <section class="block wrap" id={s.id} aria-labelledby={`h-${s.id}`}>
-        <figure class="block__img reveal-shutter" data-reveal>
+        <figure class="block__img reveal-shutter" data-fit={s.encuadre} data-reveal>
           <div class="shutter"><Image src={s.img} alt={s.alt} widths={[640, 960, 1280]} sizes="(min-width: 48em) 50vw, 100vw" /></div>
         </figure>
         <div class="block__text">
@@ -90,7 +92,7 @@ import { soluciones } from '../data/soluciones';
 <style>
   .index { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-bottom: var(--section); }
   .index__list { grid-column: 1 / 8; list-style: none; margin: 0; padding: 0; }
-  .index__row { display: grid; gap: 0.2rem; padding-block: 0.9rem; text-decoration: none; transition: opacity var(--t-hover) ease; }
+  .index__row { border-top:1px solid var(--rule); display: grid; gap: 0.2rem; padding-block: 0.9rem; text-decoration: none; transition: opacity var(--t-hover) ease; }
   .index__name { font-size: var(--step-head); font-weight: 300; letter-spacing: var(--display-tracking); line-height: 1.02; transition: color var(--t-hover) ease; }
   .index__frase { color: var(--muted); }
   .index__frame { grid-column: 9 / 13; position: sticky; top: 6rem; align-self: start; aspect-ratio: 4 / 5; background: #fff; overflow: hidden; }
@@ -103,9 +105,10 @@ import { soluciones } from '../data/soluciones';
 
   .blocks { display: grid; gap: var(--section); padding-bottom: var(--section); }
   .block { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; scroll-margin-top: 2rem; }
-  .block__img { grid-column: 1 / 7; }
-  .block__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
-  .block__text { grid-column: 8 / 13; display: grid; gap: 1.25rem; align-content: start; }
+  .block__img { grid-column: 1 / 8; }
+  .block__img img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; background: #fff; }
+  .block__img[data-fit=contain] img { object-fit:contain; }
+  .block__text { grid-column: 9 / 13; display: grid; gap: 1.25rem; align-content: start; }
   .block:nth-child(even) .block__img { grid-column: 7 / 13; grid-row: 1; }
   .block:nth-child(even) .block__text { grid-column: 1 / 6; grid-row: 1; }
   .block__tech { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
